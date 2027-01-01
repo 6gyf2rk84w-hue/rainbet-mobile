@@ -46,7 +46,7 @@ const CONFIG = {
   --extra:max(0px,calc(var(--safe) - 37rem));
   --head:calc(75rem + var(--top));
 
-  --bubble:62rem;
+  --bubble:36rem;
   --bar-top:90.5rem;
   --bar-bottom:max(37.25rem,var(--safe));
   --dock:calc(var(--bar-top) + var(--bubble) + var(--bar-bottom));
@@ -842,7 +842,7 @@ details a{
   position:absolute;
   inset:var(--bar-top) 0 auto;
   height:var(--bubble);
-  --address-width:243.5rem;
+  --address-width:186rem;
   --gap:9rem;
   --side-offset:calc(
     50% - var(--address-width) / 2 -
@@ -955,7 +955,7 @@ details a{
   position:relative;
   width:var(--address-width);
   height:var(--bubble);
-  border-radius:24.5rem;
+  border-radius:calc(var(--bubble) / 2);
   background:#14172a;
   display:flex;
   align-items:center;
@@ -998,12 +998,12 @@ details a{
   align-items:center;
   justify-content:center;
   height:100%;
-  width:130rem;
+  width:auto;
   white-space:nowrap;
-  font-size:18.5rem;
+  font-size:14rem;
   line-height:1;
   letter-spacing:-.3rem;
-  font-weight:600;
+  font-weight:700;
   transform:translateZ(0) scale(1);
   transform-origin:center;
   transition:transform var(--motion);
