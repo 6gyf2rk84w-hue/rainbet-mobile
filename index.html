@@ -45,7 +45,13 @@ const CONFIG = {
   --safe:env(safe-area-inset-bottom,0px);
   --extra:max(0px,calc(var(--safe) - 37rem));
   --head:calc(75rem + var(--top));
-  --dock:calc(181rem + var(--extra));
+
+  --bubble:min(54px,15vw);
+  --bar-top:90.5rem;
+  --bar-bottom:max(34px,37.5rem,var(--safe));
+  --dock:calc(var(--bar-top) + var(--bubble) + var(--bar-bottom));
+  --collapse:calc(var(--dock) - 137rem - var(--extra));
+
   --bg:#111224;
   --header:#181a2f;
   --panel:#20213d;
@@ -810,7 +816,7 @@ details a{
 }
 
 .dock.compact{
-  transform:translate3d(0,44rem,0);
+  transform:translate3d(0,var(--collapse),0);
 }
 
 .dock>.wrap{
@@ -874,8 +880,11 @@ details a{
   position:absolute;
   left:0;
   right:0;
-  top:90.5rem;
-  height:53rem;
+  top:var(--bar-top);
+  height:var(--bubble);
+  --side-offset:calc(
+    50% - 122rem - min(9px,2.3vw) - var(--bubble)
+  );
   display:flex;
   align-items:center;
   justify-content:center;
@@ -944,11 +953,12 @@ details a{
 .dock::after{
   content:"";
   position:absolute;
+  z-index:5;
   left:50%;
-  bottom:7rem;
-  width:148rem;
-  height:max(0px,calc(5rem - var(--safe)));
-  border-radius:5rem;
+  bottom:min(7px,7rem);
+  width:min(148px,35vw);
+  height:max(0px,calc(min(5px,5rem) - var(--safe)));
+  border-radius:5px;
   background:#fff;
   pointer-events:none;
   transform:translateX(-50%);
@@ -956,13 +966,15 @@ details a{
 }
 
 .dock.compact::after{
-  transform:translate(-50%,-44rem);
+  transform:translate(-50%,calc(0px - var(--collapse)));
 }
+
+/* Circular glass buttons */
 
 .browser .circle{
   position:absolute;
-  width:53rem;
-  height:53rem;
+  width:var(--bubble);
+  height:var(--bubble);
   border-radius:50%;
   opacity:1;
   transform:translate3d(0,0,0) scale(1);
@@ -972,29 +984,31 @@ details a{
   will-change:transform,opacity;
 }
 
-.back{left:37rem}
-.tabs{right:37rem}
+.back{left:var(--side-offset)}
+.tabs{right:var(--side-offset)}
 
 .back svg{
-  width:27rem;
-  height:27rem;
+  width:min(27px,7.5vw);
+  height:min(27px,7.5vw);
   stroke-width:2.9;
   margin-left:-2rem;
   color:#fff;
 }
 
 .tabs svg{
-  width:29rem;
-  height:29rem;
+  width:min(29px,8.06vw);
+  height:min(29px,8.06vw);
   stroke-width:2.25;
   color:#fff;
 }
 
+/* Address pill */
+
 .address{
   position:relative;
   width:244rem;
-  height:53rem;
-  border-radius:26.5rem;
+  height:var(--bubble);
+  border-radius:calc(var(--bubble) / 2);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -1008,8 +1022,8 @@ details a{
   position:absolute;
   z-index:2;
   top:50%;
-  width:47rem;
-  height:48rem;
+  width:min(47px,12vw);
+  height:100%;
   color:#fff;
   transform:translate3d(0,-50%,0) scale(1);
   opacity:1;
@@ -1018,18 +1032,18 @@ details a{
     opacity 160ms ease 75ms;
 }
 
-.address .lines{left:4rem}
-.address .reload{right:2rem}
+.address .lines{left:4px}
+.address .reload{right:2px}
 
 .lines svg{
-  width:23rem;
-  height:23rem;
+  width:min(23px,6.39vw);
+  height:min(23px,6.39vw);
   stroke-width:2.3;
 }
 
 .reload svg{
-  width:24rem;
-  height:24rem;
+  width:min(24px,6.67vw);
+  height:min(24px,6.67vw);
   stroke-width:2.2;
 }
 
@@ -1039,7 +1053,7 @@ details a{
   align-items:center;
   justify-content:center;
   white-space:nowrap;
-  font-size:19rem;
+  font-size:min(19px,4.87vw);
   line-height:1;
   letter-spacing:-.3rem;
   font-weight:600;
@@ -1058,8 +1072,14 @@ details a{
 
 .suffix{display:none}
 
+/* Scroll collapse */
+
 .dock.compact .browser{
-  transform:translate3d(0,-13rem,0);
+  transform:translate3d(
+    0,
+    calc(104rem - var(--bar-top) - var(--bubble) / 2),
+    0
+  );
 }
 
 .dock.compact .address{
@@ -1579,6 +1599,8 @@ dialog a{
 
   <span class="coin trx">
    <svg viewBox="0 0 40 40">
+    <path d="M5 4 34 11 17 37 5 4 23 17 28 9"
+     fill="none" stroke="white" stroke-width="1.5"/>
     <path d="M5 4 34 11 17 37 5 4 23 17 34 11
      M17 37 23 17 28 9"
      fill="none" stroke="white" stroke-width="1.5"/>
@@ -1932,6 +1954,7 @@ function rows(){
     income.textContent=cash(r.amount);
 
     row.append(user,income);
+
     $("rows").append(row);
   }
 
