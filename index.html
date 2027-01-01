@@ -173,8 +173,6 @@ svg{
   margin-inline:auto;
 }
 
-/* Header */
-
 .header{
   position:fixed;
   z-index:20;
@@ -266,15 +264,15 @@ svg{
 
 .header.long .brand{width:102rem}
 .header.long .cash{left:124rem}
+
 .header.long .balance{
   width:142rem;
   font-size:13rem;
 }
+
 .header.long .wallet{width:48rem}
 
 main{padding-top:var(--head)}
-
-/* Affiliate program */
 
 .hero{
   position:relative;
@@ -380,8 +378,6 @@ h1 svg{
   font-size:13.5rem;
 }
 
-/* Statistics */
-
 .stats{
   background:var(--panel);
   padding:21rem 22rem 22rem;
@@ -432,8 +428,6 @@ output{
   overflow:hidden;
   text-overflow:ellipsis;
 }
-
-/* Referrals */
 
 .refs{
   margin:30rem 17.5rem 53rem;
@@ -541,8 +535,6 @@ select{
   text-align:center;
   color:var(--muted);
 }
-
-/* Footer */
 
 footer{
   border-top:1rem solid #ffffff0b;
@@ -887,7 +879,7 @@ details a{
   display:flex;
   align-items:center;
   justify-content:center;
-  color:#fafbff;
+  color:#fff;
   font-family:-apple-system,BlinkMacSystemFont,
     "Segoe UI",Arial,sans-serif;
   transform:translate3d(0,0,0);
@@ -895,21 +887,76 @@ details a{
   will-change:transform;
 }
 
-.glass{
-  background:
-    linear-gradient(
-      180deg,
-      rgba(54,59,87,.84),
-      rgba(40,44,69,.87) 55%,
-      rgba(44,48,74,.9)
-    );
-  border:1rem solid #ffffff0c;
+/* Independent glass and color layers */
+
+.browser .glass{
+  z-index:0;
+  color:#fff;
+  background-color:#2b2f49;
+  background-image:none;
+  box-shadow:0 2rem 7rem rgba(6,7,25,.14);
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+}
+
+.browser .glass::before,
+.browser .glass::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+}
+
+.browser .glass::before{
+  z-index:-2;
+  -webkit-backdrop-filter:blur(18rem);
+  backdrop-filter:blur(18rem);
+}
+
+.browser .glass::after{
+  z-index:-1;
+  background-color:#2b2f49;
+  background-color:rgba(38,44,58,.92);
+  background-image:linear-gradient(
+    180deg,
+    rgba(102,108,184,.16),
+    rgba(73,73,157,.16) 9rem,
+    rgba(73,73,157,.16) calc(100% - 9rem),
+    rgba(102,113,184,.16)
+  );
+  border:1px solid rgba(255,255,255,.035);
+  border-top-color:rgba(232,238,255,.16);
+  border-bottom-color:rgba(232,238,255,.10);
   box-shadow:
-    inset 0 1rem 1rem #ffffff17,
-    inset 0 -1rem 1rem #ffffff08,
-    0 2rem 7rem #06071924;
-  -webkit-backdrop-filter:blur(24rem) saturate(145%);
-  backdrop-filter:blur(24rem) saturate(145%);
+    inset 0 2rem 3rem -2rem rgba(217,228,255,.10);
+}
+
+@supports ((-webkit-backdrop-filter:blur(1px)) or
+           (backdrop-filter:blur(1px))){
+  .browser .glass{
+    background-color:transparent;
+  }
+}
+
+/* Home indicator */
+
+.dock::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:7rem;
+  width:148rem;
+  height:max(0px,calc(5rem - var(--safe)));
+  border-radius:5rem;
+  background:#fff;
+  pointer-events:none;
+  transform:translateX(-50%);
+  transition:transform var(--motion);
+}
+
+.dock.compact::after{
+  transform:translate(-50%,-44rem);
 }
 
 .browser .circle{
@@ -933,28 +980,28 @@ details a{
   height:27rem;
   stroke-width:2.9;
   margin-left:-2rem;
+  color:#fff;
 }
 
 .tabs svg{
   width:29rem;
   height:29rem;
   stroke-width:2.25;
+  color:#fff;
 }
 
 .address{
   position:relative;
   width:244rem;
   height:53rem;
-  border-radius:35rem;
+  border-radius:26.5rem;
   display:flex;
   align-items:center;
   justify-content:center;
-  overflow:hidden;
   transition:
     width var(--motion),
     height var(--motion),
     border-radius var(--motion);
-  will-change:width,height;
 }
 
 .address .tool{
@@ -963,6 +1010,7 @@ details a{
   top:50%;
   width:47rem;
   height:48rem;
+  color:#fff;
   transform:translate3d(0,-50%,0) scale(1);
   opacity:1;
   transition:
@@ -986,6 +1034,7 @@ details a{
 }
 
 .address-text{
+  color:#fff;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -1002,17 +1051,12 @@ details a{
   -webkit-user-select:none;
 }
 
-.suffix{
-  max-width:0;
-  opacity:0;
-  overflow:hidden;
-  white-space:nowrap;
-  color:#9396aa;
-  font-weight:500;
-  transition:
-    max-width var(--motion),
-    opacity 130ms ease;
+#domain{
+  color:#fff;
+  -webkit-text-fill-color:#fff;
 }
+
+.suffix{display:none}
 
 .dock.compact .browser{
   transform:translate3d(0,-13rem,0);
@@ -1021,19 +1065,11 @@ details a{
 .dock.compact .address{
   width:186rem;
   height:36rem;
-  border-radius:24rem;
+  border-radius:18rem;
 }
 
 .dock.compact .address-text{
   transform:translateZ(0) scale(.735);
-}
-
-.dock.compact .suffix{
-  max-width:100rem;
-  opacity:.68;
-  transition:
-    max-width var(--motion),
-    opacity 190ms ease 100ms;
 }
 
 .dock.compact .browser .circle,
@@ -1066,13 +1102,11 @@ details a{
 }
 
 @media(prefers-reduced-motion:reduce){
-  .dock,.browser,.address,.address-text,
-  .suffix,.tool,.circle{
+  .dock,.dock::after,.browser,.address,.address-text,
+  .tool,.circle{
     transition:none!important;
   }
 }
-
-/* Panels */
 
 dialog{
   width:min(370rem,92vw);
@@ -1316,7 +1350,7 @@ dialog a{
 <symbol id="browser-tabs" viewBox="0 0 28 28">
  <rect x="3" y="3" width="17" height="17" rx="3"/>
  <rect x="9" y="9" width="16" height="16" rx="3"
-  fill="#2b304b"/>
+  fill="#2b2f49"/>
 </symbol>
 
 </defs>
@@ -1739,8 +1773,6 @@ const fmt=n=>Number(n).toLocaleString("en-US",{
 
 const cash=n=>"$"+fmt(n);
 
-/* Safari scrolling behavior */
-
 let compact=false;
 let last=0;
 let travel=0;
@@ -1840,8 +1872,6 @@ $("domain").textContent=C.address;
 $("suffix").textContent="\u00a0"+C.compactSuffix;
 $("year").textContent=C.copyrightYear;
 
-/* Navigation */
-
 function goTo(id){
   const target=$(id);
 
@@ -1871,8 +1901,6 @@ document.addEventListener("click",e=>{
 
   goTo(id);
 });
-
-/* Referrals */
 
 function rows(){
   const key=$("sort").value;
@@ -2006,8 +2034,6 @@ $("find").onclick=()=>{
   });
 };
 
-/* Panels */
-
 function openPanel(title){
   $("title").textContent=title;
   $("content").replaceChildren();
@@ -2102,8 +2128,6 @@ $("panel").onclick=e=>{
     $("panel").close();
   }
 };
-
-/* Payment icon */
 
 function drawCardano(){
   const icon=$("cardano");
