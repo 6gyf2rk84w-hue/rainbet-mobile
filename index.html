@@ -3,12 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#070d18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rainbet">
+<meta name="theme-color" content="#0a0e14">
 <title>Rainbet — Affiliate Program</title>
 <style>
   :root{
     color-scheme:dark;
-    --bg:#070d18;
+    --bg:#0a0e14;
     --card:#101b2d;
     --row:#111c2e;
     --line:rgba(255,255,255,.075);
@@ -19,15 +23,16 @@
     --green-hi:#27f593;
     --green-deep:#00c268;
     --green-ink:#031a0e;
-    --status-h:47px;
+    --safe-top:env(safe-area-inset-top,0px);
     --topbar-h:52px;
     --safari-h:86px;
-    --app-max:480px;
+    --app-max:390px;
   }
   *{box-sizing:border-box}
   [hidden]{display:none !important}
   html{
-    background:#03070d;
+    background:#0a0e14;
+    overflow-x:hidden;
     scrollbar-width:none;
     -webkit-text-size-adjust:100%;
     text-size-adjust:100%;
@@ -36,7 +41,8 @@
   body{
     margin:0;
     min-height:100vh;
-    background:#03070d;
+    background:#0a0e14;
+    overflow-x:hidden;
     color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     font-size:14px;
@@ -60,12 +66,12 @@
     margin:0 auto;
     overflow-x:clip;
     background:
-      radial-gradient(120% 380px at 88% -10px,rgba(0,226,122,.13),transparent 62%),
-      radial-gradient(100% 320px at 0 120px,rgba(37,99,235,.10),transparent 64%),
-      linear-gradient(180deg,#0a1322 0%,#080f1b 46%,#070d17 100%);
+      radial-gradient(120% 380px at 88% -10px,rgba(0,226,122,.10),transparent 62%),
+      radial-gradient(100% 320px at 0 120px,rgba(37,99,235,.07),transparent 64%),
+      linear-gradient(180deg,#0c1119 0%,#0a0e14 46%,#090c11 100%);
   }
 
-  /* Top Safari status bar + Rainbet header (pinned) */
+  /* Rainbet header (pinned below the real iOS status bar) */
   .top-chrome{
     position:fixed;
     top:0;
@@ -73,39 +79,18 @@
     transform:translateX(-50%);
     width:100%;
     max-width:var(--app-max);
+    padding-top:var(--safe-top);
     z-index:60;
-    background:linear-gradient(180deg,rgba(7,13,24,.985) 0%,rgba(7,13,24,.955) 72%,rgba(7,13,24,.82) 100%);
+    background:rgba(10,14,20,.97);
     -webkit-backdrop-filter:blur(20px) saturate(150%);
     backdrop-filter:blur(20px) saturate(150%);
     border-bottom:1px solid rgba(255,255,255,.045);
   }
-  .status-bar{
-    height:var(--status-h);
-    padding:8px 24px 0 30px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    color:#fff;
-    pointer-events:none;
-    user-select:none;
-    -webkit-user-select:none;
-  }
-  .status-left{display:flex;align-items:center;gap:6px;min-width:84px}
-  .status-time{font-size:16px;font-weight:650;letter-spacing:-.15px;font-variant-numeric:tabular-nums}
-  .rec-dot{
-    width:9px;height:9px;border-radius:50%;
-    background:#ff3b30;
-    box-shadow:0 0 0 2px rgba(255,59,48,.18),0 0 8px rgba(255,59,48,.65);
-  }
-  .status-right{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:84px}
-  .status-right .sig{width:18px;height:14px}
-  .status-right .wifi{width:17px;height:14px}
-  .status-right .batt{width:26px;height:14px}
 
   .top-bar{
     position:relative;
     height:var(--topbar-h);
-    padding:0 14px 6px 16px;
+    padding:0 14px 0 16px;
     display:flex;
     align-items:center;
     gap:6px;
@@ -130,9 +115,12 @@
     white-space:nowrap;
   }
   .balance-chip{
-    flex:0 0 auto;
+    position:absolute;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
     height:36px;
-    padding:0 8px 0 10px;
+    padding:0 9px 0 12px;
     display:inline-flex;
     align-items:center;
     gap:4px;
@@ -147,7 +135,7 @@
     white-space:nowrap;
   }
   .balance-chip svg{width:12px;height:12px;color:#93a5bb}
-  .balance-chip:active{filter:brightness(1.12)}
+  .balance-chip:active{transform:translate(-50%,-50%) scale(.96)}
   .wallet-btn{
     flex:0 0 38px;
     width:38px;height:36px;
@@ -173,23 +161,17 @@
   .icon-btn:active{background:rgba(255,255,255,.08)}
   .gift-badge{
     position:absolute;
-    top:1px;right:0;
-    min-width:15px;height:15px;
-    padding:0 3.5px;
-    display:grid;place-items:center;
-    border-radius:999px;
-    border:2px solid #0a1322;
-    background:linear-gradient(180deg,#ff6067,#e5323d);
-    color:#fff;
-    font-size:8.5px;
-    font-weight:800;
-    line-height:1;
-    box-shadow:0 2px 5px rgba(0,0,0,.35);
+    top:3px;right:2px;
+    width:9px;height:9px;
+    border-radius:50%;
+    border:1.5px solid #0a0e14;
+    background:#ff3b30;
+    box-shadow:0 0 6px rgba(255,59,48,.55);
   }
 
   /* Scrollable page content */
   .content{
-    padding:calc(var(--status-h) + var(--topbar-h) + 10px) 16px calc(var(--safari-h) + 96px);
+    padding:calc(var(--safe-top) + var(--topbar-h) + 10px) 16px calc(var(--safari-h) + 96px);
   }
 
   /* Affiliate Program card */
@@ -197,10 +179,13 @@
     position:relative;
     overflow:hidden;
     padding:17px 16px 16px;
-    border-radius:22px;
-    border:1px solid rgba(0,226,122,.19);
-    background:linear-gradient(155deg,rgba(22,37,59,.97) 0%,rgba(14,26,45,.98) 52%,rgba(10,19,34,.99) 100%);
-    box-shadow:0 18px 40px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.07),0 0 0 1px rgba(0,0,0,.14);
+    border-radius:24px;
+    border:1px solid rgba(0,226,122,.18);
+    background:
+      radial-gradient(120% 150% at 100% 0%,rgba(0,226,122,.15),transparent 55%),
+      radial-gradient(90% 130% at 0% 100%,rgba(0,226,122,.09),transparent 58%),
+      linear-gradient(155deg,#0e192b 0%,#0a1424 52%,#08101d 100%);
+    box-shadow:0 18px 40px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 26px rgba(0,226,122,.055),0 0 0 1px rgba(0,0,0,.16);
   }
   .affiliate-card::before{
     content:"";
@@ -208,7 +193,7 @@
     top:-105px;right:-78px;
     width:200px;height:200px;
     border-radius:50%;
-    background:radial-gradient(circle,rgba(0,226,122,.21) 0%,rgba(0,226,122,0) 68%);
+    background:radial-gradient(circle,rgba(0,226,122,.18) 0%,rgba(0,226,122,0) 68%);
     pointer-events:none;
   }
   .affiliate-head{position:relative;display:flex;align-items:flex-start;gap:12px}
@@ -233,7 +218,7 @@
   }
   .affiliate-head p{
     margin:0;
-    max-width:255px;
+    max-width:250px;
     color:#98a9bd;
     font-size:13px;
     font-weight:450;
@@ -763,7 +748,7 @@
     text-align:center;
     color:#f7f9fc;
     font-size:15.5px;
-    font-weight:600;
+    font-weight:700;
     letter-spacing:.05px;
     text-shadow:0 1px 1px rgba(0,0,0,.25);
   }
@@ -814,34 +799,8 @@
 </head>
 <body>
 <div class="app">
-  <!-- Safari status bar + Rainbet header -->
+  <!-- Rainbet header -->
   <div class="top-chrome">
-    <div class="status-bar" aria-hidden="true">
-      <div class="status-left">
-        <span class="status-time">1:46</span>
-        <span class="rec-dot"></span>
-      </div>
-      <div class="status-right">
-        <svg class="sig" viewBox="0 0 18 14" fill="currentColor" aria-hidden="true">
-          <rect x="0" y="9" width="3" height="5" rx="1"/>
-          <rect x="4.8" y="6.4" width="3" height="7.6" rx="1"/>
-          <rect x="9.6" y="3.8" width="3" height="10.2" rx="1"/>
-          <rect x="14.4" y="1" width="3" height="13" rx="1" opacity=".35"/>
-        </svg>
-        <svg class="wifi" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
-          <path d="M2.2 5.7a11.5 11.5 0 0 1 15.6 0"/>
-          <path d="M5.4 9a7 7 0 0 1 9.2 0"/>
-          <path d="M8.6 12.2a2.5 2.5 0 0 1 2.8 0"/>
-          <circle cx="10" cy="14.3" r="1.25" fill="currentColor" stroke="none"/>
-        </svg>
-        <svg class="batt" viewBox="0 0 28 14" fill="none" aria-hidden="true">
-          <rect x="2.2" y="1" width="21.5" height="12" rx="3.5" stroke="currentColor" stroke-opacity=".45" stroke-width="1.4"/>
-          <rect x="4.1" y="2.9" width="16.2" height="8.2" rx="1.9" fill="currentColor"/>
-          <path d="M25.4 4.7c.8.3 1.3 1.1 1.3 2.3s-.5 2-1.3 2.3V4.7Z" fill="currentColor" fill-opacity=".5"/>
-        </svg>
-      </div>
-    </div>
-
     <header class="top-bar">
       <a class="brand" href="#" aria-label="Rainbet home"><span class="brand-word">Rainbet</span></a>
 
@@ -866,7 +825,7 @@
           <path d="M12 8v13"/>
           <path d="M12 8C10.6 4.8 6.2 4.4 6.2 7c0 1.4 2 1 5.8 1Zm0 0c1.4-3.2 5.8-3.6 5.8-1 0 1.4-2 1-5.8 1Z"/>
         </svg>
-        <span class="gift-badge" aria-hidden="true">1</span>
+        <span class="gift-badge" aria-hidden="true"></span>
       </button>
 
       <button class="icon-btn" type="button" aria-label="Notifications" data-toast="You're all caught up — no new notifications.">
@@ -1106,9 +1065,6 @@
   <button class="chat-bubble" id="chatBubble" type="button" aria-label="Open support chat" aria-expanded="false" aria-controls="chatPanel">
     <svg class="icon-chat" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12 3.5c-4.9 0-8.8 3.4-8.8 7.7 0 2.2.9 4.1 2.4 5.5-.2 1.2-.8 2.2-1.6 3-.3.3 0 .8.4.7 1.7-.1 3.2-.7 4.3-1.5.9.3 2 .5 3.3.5 4.9 0 8.8-3.4 8.8-7.7S16.9 3.5 12 3.5Z"/>
-      <circle cx="8.2" cy="11.3" r="1.1" fill="#0b63e8"/>
-      <circle cx="12" cy="11.3" r="1.1" fill="#0b63e8"/>
-      <circle cx="15.8" cy="11.3" r="1.1" fill="#0b63e8"/>
     </svg>
     <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
   </button>
