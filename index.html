@@ -1,1258 +1,1676 @@
-<!DOCTYPE html>
+     The address bar displays the actual location. All balance changes are local.
+     The layout has not been verified on a physical iPhone. -->
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Rainbet">
-<meta name="theme-color" content="#0a0e14">
-<title>Rainbet — Affiliate Program</title>
-<style>
-  :root{
-    color-scheme:dark;
-    --bg:#0a0e14;
-    --card:#101b2d;
-    --row:#111c2e;
-    --line:rgba(255,255,255,.075);
-    --text:#f3f7fb;
-    --muted:#93a4b9;
-    --muted-2:#6f8198;
-    --green:#00e27a;
-    --green-hi:#27f593;
-    --green-deep:#00c268;
-    --green-ink:#031a0e;
-    --safe-top:env(safe-area-inset-top,0px);
-    --topbar-h:52px;
-    --safari-h:86px;
-    --app-max:390px;
-  }
-  *{box-sizing:border-box}
-  [hidden]{display:none !important}
-  html{
-    background:#0a0e14;
-    overflow-x:hidden;
-    scrollbar-width:none;
-    -webkit-text-size-adjust:100%;
-    text-size-adjust:100%;
-  }
-  html::-webkit-scrollbar{display:none}
-  body{
-    margin:0;
-    min-height:100vh;
-    background:#0a0e14;
-    overflow-x:hidden;
-    color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    font-size:14px;
-    line-height:1.4;
-    -webkit-font-smoothing:antialiased;
-    -moz-osx-font-smoothing:grayscale;
-  }
-  button,input,select{font:inherit}
-  button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-  a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
-  a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid rgba(0,226,122,.7);outline-offset:2px}
-  svg{display:block}
-
-  /* App column — the iPhone-width page */
-  .app{
-    position:relative;
-    width:100%;
-    max-width:var(--app-max);
-    min-height:100vh;
-    min-height:100dvh;
-    margin:0 auto;
-    overflow-x:clip;
-    background:
-      radial-gradient(120% 380px at 88% -10px,rgba(0,226,122,.10),transparent 62%),
-      radial-gradient(100% 320px at 0 120px,rgba(37,99,235,.07),transparent 64%),
-      linear-gradient(180deg,#0c1119 0%,#0a0e14 46%,#090c11 100%);
-  }
-
-  /* Rainbet header (pinned below the real iOS status bar) */
-  .top-chrome{
-    position:fixed;
-    top:0;
-    left:50%;
-    transform:translateX(-50%);
-    width:100%;
-    max-width:var(--app-max);
-    padding-top:var(--safe-top);
-    z-index:60;
-    background:rgba(10,14,20,.97);
-    -webkit-backdrop-filter:blur(20px) saturate(150%);
-    backdrop-filter:blur(20px) saturate(150%);
-    border-bottom:1px solid rgba(255,255,255,.045);
-  }
-
-  .top-bar{
-    position:relative;
-    height:var(--topbar-h);
-    padding:0 14px 0 16px;
-    display:flex;
-    align-items:center;
-    gap:6px;
-  }
-  .brand{
-    margin-right:auto;
-    display:inline-flex;
-    align-items:center;
-    padding:2px 2px 4px 0;
-    color:#fbfdff;
-    transform:rotate(-4deg);
-    transform-origin:left center;
-    line-height:1;
-    text-shadow:0 2px 12px rgba(0,0,0,.35),0 0 18px rgba(0,226,122,.10);
-  }
-  .brand-word{
-    font-family:"Brush Script MT","Segoe Script","Snell Roundhand","Apple Chancery",cursive;
-    font-size:32px;
-    font-weight:700;
-    font-style:italic;
-    letter-spacing:-.5px;
-    white-space:nowrap;
-  }
-  .balance-chip{
-    position:absolute;
-    left:50%;
-    top:50%;
-    transform:translate(-50%,-50%);
-    height:36px;
-    padding:0 9px 0 12px;
-    display:inline-flex;
-    align-items:center;
-    gap:4px;
-    border-radius:12px;
-    border:1px solid rgba(255,255,255,.10);
-    background:linear-gradient(180deg,#172439 0%,#101a2b 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 8px rgba(0,0,0,.22);
-    color:#fff;
-    font-size:12.5px;
-    font-weight:750;
-    letter-spacing:-.1px;
-    white-space:nowrap;
-  }
-  .balance-chip svg{width:12px;height:12px;color:#93a5bb}
-  .balance-chip:active{transform:translate(-50%,-50%) scale(.96)}
-  .wallet-btn{
-    flex:0 0 38px;
-    width:38px;height:36px;
-    display:grid;place-items:center;
-    border:0;border-radius:12px;
-    color:var(--green-ink);
-    background:linear-gradient(180deg,#27f593 0%,#00d876 62%,#00c66a 100%);
-    box-shadow:0 4px 14px rgba(0,226,122,.28),inset 0 1px 0 rgba(255,255,255,.42);
-  }
-  .wallet-btn svg{width:19px;height:19px}
-  .wallet-btn:active{transform:scale(.95)}
-  .icon-btn{
-    position:relative;
-    flex:0 0 34px;
-    width:34px;height:36px;
-    padding:0;
-    display:grid;place-items:center;
-    border:0;border-radius:11px;
-    background:transparent;
-    color:#e9f0f8;
-  }
-  .icon-btn svg{width:22px;height:22px}
-  .icon-btn:active{background:rgba(255,255,255,.08)}
-  .gift-badge{
-    position:absolute;
-    top:3px;right:2px;
-    width:9px;height:9px;
-    border-radius:50%;
-    border:1.5px solid #0a0e14;
-    background:#ff3b30;
-    box-shadow:0 0 6px rgba(255,59,48,.55);
-  }
-
-  /* Scrollable page content */
-  .content{
-    padding:calc(var(--safe-top) + var(--topbar-h) + 10px) 16px calc(var(--safari-h) + 96px);
-  }
-
-  /* Affiliate Program card */
-  .affiliate-card{
-    position:relative;
-    overflow:hidden;
-    padding:17px 16px 16px;
-    border-radius:24px;
-    border:1px solid rgba(0,226,122,.18);
-    background:
-      radial-gradient(120% 150% at 100% 0%,rgba(0,226,122,.15),transparent 55%),
-      radial-gradient(90% 130% at 0% 100%,rgba(0,226,122,.09),transparent 58%),
-      linear-gradient(155deg,#0e192b 0%,#0a1424 52%,#08101d 100%);
-    box-shadow:0 18px 40px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 26px rgba(0,226,122,.055),0 0 0 1px rgba(0,0,0,.16);
-  }
-  .affiliate-card::before{
-    content:"";
-    position:absolute;
-    top:-105px;right:-78px;
-    width:200px;height:200px;
-    border-radius:50%;
-    background:radial-gradient(circle,rgba(0,226,122,.18) 0%,rgba(0,226,122,0) 68%);
-    pointer-events:none;
-  }
-  .affiliate-head{position:relative;display:flex;align-items:flex-start;gap:12px}
-  .link-icon{
-    flex:0 0 46px;
-    width:46px;height:46px;
-    display:grid;place-items:center;
-    border-radius:14px;
-    color:var(--green);
-    background:linear-gradient(180deg,rgba(0,226,122,.18),rgba(0,226,122,.07));
-    border:1px solid rgba(0,226,122,.25);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 6px 16px rgba(0,226,122,.10);
-  }
-  .link-icon svg{width:23px;height:23px}
-  .affiliate-head h1{
-    margin:0 0 3px;
-    color:#f8fbfe;
-    font-size:20px;
-    line-height:1.2;
-    font-weight:800;
-    letter-spacing:-.35px;
-  }
-  .affiliate-head p{
-    margin:0;
-    max-width:250px;
-    color:#98a9bd;
-    font-size:13px;
-    font-weight:450;
-    line-height:1.45;
-  }
-  .invite-fields{position:relative;display:grid;gap:9px;margin-top:16px}
-  .field-row{display:flex;align-items:stretch;gap:9px}
-  .field-box{
-    flex:1 1 auto;
-    min-width:0;
-    height:46px;
-    padding:0 12px;
-    display:flex;
-    align-items:center;
-    border-radius:13px;
-    border:1px solid rgba(255,255,255,.085);
-    background:rgba(5,12,23,.72);
-    box-shadow:inset 0 1px 3px rgba(0,0,0,.38),0 1px 0 rgba(255,255,255,.03);
-    color:#f0f6fb;
-    font-size:13.5px;
-    font-weight:650;
-    letter-spacing:.05px;
-    white-space:nowrap;
-    overflow:hidden;
-  }
-  .field-box .field-text{overflow:hidden;text-overflow:ellipsis}
-  .url-box{font-size:clamp(10px,2.95vw,12.5px);font-weight:550;letter-spacing:-.05px;color:#c9d6e5}
-  .pill-btn{
-    flex:0 0 auto;
-    height:46px;
-    padding:0 15px;
-    border:0;
-    border-radius:13px;
-    background:linear-gradient(180deg,#27f593 0%,#00dc78 55%,#00c96b 100%);
-    color:#02160c;
-    font-size:13px;
-    font-weight:800;
-    letter-spacing:-.1px;
-    white-space:nowrap;
-    box-shadow:0 7px 16px rgba(0,226,122,.21),inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1px rgba(0,255,140,.10);
-    transition:transform .12s ease,filter .15s ease;
-  }
-  .pill-btn:active{transform:scale(.96);filter:brightness(.96)}
-  .copy-btn{min-width:66px;padding:0 14px}
-  .stats-grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}
-  .stat{
-    min-width:0;
-    min-height:82px;
-    padding:12px 12px 11px;
-    display:flex;
-    flex-direction:column;
-    align-items:flex-start;
-    gap:5px;
-    border-radius:14px;
-    border:1px solid rgba(255,255,255,.065);
-    background:linear-gradient(180deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.022) 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
-  }
-  .stat-label{
-    color:#8b9cb2;
-    font-size:11.5px;
-    font-weight:600;
-    line-height:1.2;
-    letter-spacing:.1px;
-    white-space:nowrap;
-  }
-  .stat-value{
-    color:#f6fafe;
-    font-size:clamp(17px,5vw,20px);
-    font-weight:800;
-    line-height:1.15;
-    letter-spacing:-.45px;
-    font-variant-numeric:tabular-nums;
-    white-space:nowrap;
-  }
-  .claim-btn{
-    margin-top:2px;
-    height:28px;
-    padding:0 14px;
-    border:0;
-    border-radius:9px;
-    background:linear-gradient(180deg,#27f593 0%,#00d574 100%);
-    color:#02160c;
-    font-size:11.5px;
-    font-weight:800;
-    letter-spacing:.05px;
-    box-shadow:0 4px 11px rgba(0,226,122,.22),inset 0 1px 0 rgba(255,255,255,.4);
-    transition:transform .12s ease,filter .15s ease;
-  }
-  .claim-btn:active{transform:scale(.95);filter:brightness(.96)}
-
-  /* Section headings + referral rows */
-  .section{margin-top:22px}
-  .section-head{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    margin:0 2px 10px;
-  }
-  .section-title{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    margin:0;
-    color:#f4f8fc;
-    font-size:16px;
-    font-weight:800;
-    line-height:1.25;
-    letter-spacing:-.2px;
-  }
-  .section-title::before{
-    content:"";
-    flex:0 0 3px;
-    width:3px;height:15px;
-    border-radius:4px;
-    background:linear-gradient(180deg,#27f593,#00c96b);
-    box-shadow:0 0 10px rgba(0,226,122,.45);
-  }
-  .row-list{display:flex;flex-direction:column;gap:8px}
-  .list-row{
-    min-height:50px;
-    padding:0 16px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    border-radius:14px;
-    border:1px solid rgba(255,255,255,.06);
-    background:linear-gradient(180deg,#142034 0%,#0f1a2b 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 4px 12px rgba(0,0,0,.12);
-  }
-  .user-name{
-    min-width:0;
-    overflow:hidden;
-    text-overflow:ellipsis;
-    white-space:nowrap;
-    color:#eaf1f8;
-    font-size:13.5px;
-    font-weight:650;
-    letter-spacing:.05px;
-  }
-  .earning{
-    flex:0 0 auto;
-    color:var(--green);
-    font-size:13.5px;
-    font-weight:750;
-    letter-spacing:.05px;
-    font-variant-numeric:tabular-nums;
-    white-space:nowrap;
-    text-shadow:0 0 12px rgba(0,226,122,.18);
-  }
-
-  /* Your Referrals card */
-  .referrals-card{
-    margin-top:24px;
-    padding:16px 14px 14px;
-    border-radius:22px;
-    border:1px solid rgba(255,255,255,.07);
-    background:linear-gradient(180deg,rgba(18,30,50,.96) 0%,rgba(11,21,37,.985) 100%);
-    box-shadow:0 16px 36px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.055);
-  }
-  .referrals-card .section-head{margin:0 2px 12px}
-  .referral-tools{display:flex;align-items:center;gap:8px;margin-bottom:11px}
-  .search-box{position:relative;flex:1 1 auto;min-width:0}
-  .search-box svg{
-    position:absolute;
-    left:11px;top:50%;
-    width:16px;height:16px;
-    transform:translateY(-50%);
-    color:#73869e;
-    pointer-events:none;
-  }
-  .search-box input{
-    width:100%;
-    height:42px;
-    padding:0 10px 0 33px;
-    border-radius:12px;
-    border:1px solid rgba(255,255,255,.085);
-    background:rgba(5,12,23,.72);
-    box-shadow:inset 0 1px 3px rgba(0,0,0,.34);
-    color:#eef5fb;
-    font-size:12.5px;
-    font-weight:550;
-    outline:none;
-    -webkit-appearance:none;
-    appearance:none;
-  }
-  .search-box input::placeholder{color:#73859c;font-weight:500;opacity:1}
-  .search-box input:focus{border-color:rgba(0,226,122,.55);box-shadow:0 0 0 3px rgba(0,226,122,.10),inset 0 1px 3px rgba(0,0,0,.34)}
-  .sort-control{
-    position:relative;
-    flex:0 0 auto;
-    height:42px;
-    padding:0 9px 0 11px;
-    display:inline-flex;
-    align-items:center;
-    gap:4px;
-    border-radius:12px;
-    border:1px solid rgba(255,255,255,.085);
-    background:rgba(5,12,23,.72);
-    box-shadow:inset 0 1px 3px rgba(0,0,0,.34);
-    font-size:11.5px;
-    font-weight:600;
-    white-space:nowrap;
-  }
-  .sort-prefix{color:#8194ab}
-  .sort-value{color:#f2f7fc;font-weight:700}
-  .sort-control > svg{width:12px;height:12px;margin-left:1px;color:#8fa2b8}
-  .sort-control select{
-    position:absolute;
-    inset:0;
-    width:100%;height:100%;
-    opacity:0;
-    cursor:pointer;
-    font-size:16px;
-  }
-  .sort-control:focus-within{border-color:rgba(0,226,122,.55);box-shadow:0 0 0 3px rgba(0,226,122,.10)}
-  .referral-list{display:flex;flex-direction:column;gap:7px}
-  .referral-row{
-    min-height:46px;
-    padding:0 14px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    border-radius:12px;
-    border:1px solid rgba(255,255,255,.055);
-    background:linear-gradient(180deg,#0d192b 0%,#0b1525 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
-  }
-  .referral-row .user-name{font-size:13px}
-  .referral-row .earning{font-size:13px}
-  .empty-state{
-    padding:18px 10px 14px;
-    text-align:center;
-    color:var(--muted);
-    font-size:12.5px;
-    font-weight:500;
-  }
-
-  /* Footer */
-  .footer{
-    margin-top:32px;
-    padding:6px 2px 8px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    text-align:center;
-  }
-  .footer-logo{
-    display:inline-block;
-    margin-bottom:12px;
-    color:#fbfdff;
-    font-family:"Brush Script MT","Segoe Script","Snell Roundhand","Apple Chancery",cursive;
-    font-size:44px;
-    font-weight:700;
-    font-style:italic;
-    line-height:1;
-    letter-spacing:-.5px;
-    transform:rotate(-4deg);
-    text-shadow:0 3px 16px rgba(0,0,0,.35),0 0 22px rgba(0,226,122,.10);
-  }
-  .footer-desc{
-    margin:0 0 13px;
-    max-width:342px;
-    color:#8799ae;
-    font-size:11.5px;
-    font-weight:450;
-    line-height:1.68;
-  }
-  .footer-emails{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:5px 16px;
-    margin-bottom:18px;
-    font-size:12px;
-    font-weight:650;
-  }
-  .footer-emails a{
-    color:#84efba;
-    padding-bottom:1px;
-    border-bottom:1px solid rgba(0,226,122,.38);
-    transition:color .15s ease,border-color .15s ease;
-  }
-  .footer-emails a:hover{color:#c1ffde;border-color:rgba(0,226,122,.85)}
-  .payments{
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    justify-content:center;
-    gap:6px;
-    max-width:344px;
-    margin-bottom:18px;
-  }
-  .coin{
-    position:relative;
-    flex:0 0 32px;
-    width:32px;height:32px;
-    display:grid;place-items:center;
-    border-radius:50%;
-    overflow:hidden;
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 4px 10px rgba(0,0,0,.28);
-  }
-  .coin svg{width:20px;height:20px}
-  .coin.interac{
-    border-radius:10px;
-    background:linear-gradient(145deg,#ffdf62 0%,#f8b22c 100%);
-    color:#d21f2b;
-    font-family:Arial,Helvetica,sans-serif;
-    font-size:6.7px;
-    font-weight:900;
-    letter-spacing:-.25px;
-    text-transform:lowercase;
-  }
-  .coin.btc{background:#f7931a}
-  .coin.eth{background:#627eea}
-  .coin.trx{background:#ef0027}
-  .coin.ltc{background:#345d9d}
-  .coin.sol{background:linear-gradient(145deg,#18223c 0%,#0d1324 100%)}
-  .coin.usdc{background:#2775ca}
-  .more-crypto{
-    margin-left:3px;
-    color:#91a2b8;
-    font-size:11.5px;
-    font-weight:600;
-    white-space:nowrap;
-  }
-  .trust-badges{
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:8px;
-    max-width:342px;
-    margin-bottom:17px;
-  }
-  .trust-badge{
-    height:32px;
-    padding:0 10px;
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    border-radius:10px;
-    border:1px solid rgba(255,255,255,.085);
-    background:rgba(255,255,255,.035);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
-    color:#cbd6e4;
-    font-size:10.5px;
-    font-weight:650;
-    letter-spacing:.05px;
-    white-space:nowrap;
-  }
-  .trust-badge svg{flex:0 0 auto;width:15px;height:15px}
-  .badge-18 .age{
-    flex:0 0 auto;
-    width:18px;height:18px;
-    display:grid;place-items:center;
-    border-radius:50%;
-    border:1.5px solid #ffb547;
-    color:#ffc463;
-    font-size:7px;
-    font-weight:800;
-    letter-spacing:-.2px;
-    line-height:1;
-  }
-  .badge-shield svg{color:#4bdc9b}
-  .badge-licensed svg{color:var(--green)}
-  .trust-badge.gamecheck{
-    padding:0 11px;
-    border-color:rgba(0,226,122,.30);
-    background:rgba(0,226,122,.075);
-    color:#eaf3fb;
-    font-size:10px;
-    font-weight:850;
-    letter-spacing:.55px;
-  }
-  .gc-mark{
-    flex:0 0 auto;
-    width:14px;height:14px;
-    display:grid;place-items:center;
-    border-radius:50%;
-    background:linear-gradient(180deg,#27f593,#00cf70);
-    color:#03170c;
-  }
-  .gc-mark svg{width:9px;height:9px}
-  .copyright{
-    margin:0;
-    color:#64778e;
-    font-size:10.5px;
-    font-weight:500;
-    line-height:1.5;
-    letter-spacing:.1px;
-  }
-
-  /* Floating support chat */
-  .chat-bubble{
-    position:fixed;
-    right:max(16px,calc((100vw - var(--app-max)) / 2 + 16px));
-    bottom:calc(var(--safari-h) + 16px);
-    z-index:80;
-    width:58px;height:58px;
-    padding:0;
-    display:grid;place-items:center;
-    border-radius:50%;
-    border:1px solid rgba(255,255,255,.30);
-    background:radial-gradient(circle at 32% 24%,#5db9ff 0%,#2b8cff 36%,#0f6df3 72%,#0752d4 100%);
-    color:#fff;
-    box-shadow:0 12px 28px rgba(7,89,230,.46),0 3px 8px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.42);
-    transition:transform .18s ease,box-shadow .18s ease;
-  }
-  .chat-bubble::after{
-    content:"";
-    position:absolute;
-    inset:-4px;
-    border-radius:50%;
-    border:1px solid rgba(82,167,255,.26);
-    pointer-events:none;
-  }
-  .chat-bubble svg{width:27px;height:27px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.22))}
-  .chat-bubble:active{transform:scale(.94)}
-  .chat-bubble .icon-close{display:none;width:23px;height:23px}
-  .chat-bubble.is-open .icon-chat{display:none}
-  .chat-bubble.is-open .icon-close{display:block}
-  .chat-panel{
-    position:fixed;
-    right:max(16px,calc((100vw - var(--app-max)) / 2 + 16px));
-    bottom:calc(var(--safari-h) + 86px);
-    z-index:79;
-    width:min(262px,calc(100vw - 32px));
-    padding:14px;
-    border-radius:18px;
-    border:1px solid rgba(255,255,255,.12);
-    background:linear-gradient(180deg,#182840 0%,#0f1c31 100%);
-    box-shadow:0 20px 44px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.08);
-    opacity:0;
-    visibility:hidden;
-    pointer-events:none;
-    transform:translateY(8px) scale(.97);
-    transform-origin:bottom right;
-    transition:opacity .18s ease,transform .18s ease,visibility .18s;
-  }
-  .chat-panel.is-open{opacity:1;visibility:visible;pointer-events:auto;transform:none}
-  .chat-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
-  .chat-avatar{
-    flex:0 0 32px;width:32px;height:32px;
-    display:grid;place-items:center;
-    border-radius:50%;
-    background:linear-gradient(180deg,#2b8cff,#0b63e8);
-    color:#fff;font-size:14px;font-weight:800;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
-  }
-  .chat-head strong{display:block;font-size:12.5px;font-weight:750;color:#f4f8fc;line-height:1.25}
-  .chat-head span{display:block;font-size:10px;color:#8ba0b8;margin-top:1px}
-  .chat-panel p{margin:0 0 11px;font-size:12px;line-height:1.5;color:#c8d5e4}
-  .chat-start{
-    width:100%;height:34px;
-    border:0;border-radius:10px;
-    background:linear-gradient(180deg,#2f93ff,#0f6ff2);
-    color:#fff;font-size:11.5px;font-weight:750;
-    box-shadow:0 5px 12px rgba(11,100,235,.3),inset 0 1px 0 rgba(255,255,255,.3);
-  }
-
-  /* Safari bottom bubble bar */
-  .safari-bar{
-    position:fixed;
-    left:50%;bottom:0;
-    transform:translateX(-50%);
-    z-index:90;
-    width:100%;
-    max-width:var(--app-max);
-    height:var(--safari-h);
-    padding:9px 12px 0;
-    background:linear-gradient(180deg,rgba(9,14,24,.66) 0%,rgba(8,13,22,.86) 46%,rgba(6,10,18,.97) 100%);
-    -webkit-backdrop-filter:blur(28px) saturate(160%);
-    backdrop-filter:blur(28px) saturate(160%);
-    border-top:1px solid rgba(255,255,255,.075);
-    box-shadow:0 -14px 32px rgba(0,0,0,.26);
-  }
-  .safari-controls{height:48px;display:flex;align-items:center;gap:7px}
-  .safari-icon-btn{
-    flex:0 0 32px;
-    width:32px;height:44px;
-    padding:0;
-    display:grid;place-items:center;
-    border:0;border-radius:12px;
-    background:transparent;
-    color:#f5f7fb;
-    transition:background .15s ease,transform .12s ease;
-  }
-  .safari-icon-btn:active{background:rgba(255,255,255,.09);transform:scale(.94)}
-  .safari-back svg{width:22px;height:22px}
-  .safari-tabs svg{width:25px;height:25px}
-  .safari-pill{
-    flex:1 1 auto;
-    min-width:0;
-    height:46px;
-    display:flex;
-    align-items:center;
-    border-radius:23px;
-    border:1px solid rgba(255,255,255,.13);
-    background:linear-gradient(180deg,rgba(70,79,96,.78) 0%,rgba(46,54,69,.80) 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 0 rgba(0,0,0,.20),0 6px 16px rgba(0,0,0,.30);
-    -webkit-backdrop-filter:blur(18px) saturate(150%);
-    backdrop-filter:blur(18px) saturate(150%);
-    overflow:hidden;
-  }
-  .safari-pill-btn{
-    flex:0 0 38px;
-    width:38px;height:44px;
-    padding:0;
-    display:grid;place-items:center;
-    border:0;
-    background:transparent;
-    color:#eef2f7;
-    transition:background .15s ease;
-  }
-  .safari-pill-btn:active{background:rgba(255,255,255,.08)}
-  .safari-pill-btn svg{width:19px;height:19px}
-  .safari-address{
-    flex:1 1 auto;
-    min-width:0;
-    padding:0 2px;
-    overflow:hidden;
-    text-overflow:ellipsis;
-    white-space:nowrap;
-    text-align:center;
-    color:#f7f9fc;
-    font-size:15.5px;
-    font-weight:700;
-    letter-spacing:.05px;
-    text-shadow:0 1px 1px rgba(0,0,0,.25);
-  }
-  .home-indicator{
-    width:134px;height:5px;
-    margin:15px auto 0;
-    border-radius:999px;
-    background:rgba(255,255,255,.92);
-  }
-
-  /* Toast */
-  .toast{
-    position:fixed;
-    left:50%;
-    bottom:calc(var(--safari-h) + 84px);
-    z-index:100;
-    max-width:min(320px,calc(100vw - 34px));
-    padding:10px 14px;
-    border-radius:12px;
-    border:1px solid rgba(0,226,122,.26);
-    background:rgba(17,29,47,.97);
-    color:#eff8f3;
-    box-shadow:0 12px 28px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.06);
-    font-size:12px;
-    font-weight:600;
-    line-height:1.4;
-    text-align:center;
-    opacity:0;
-    pointer-events:none;
-    transform:translate(-50%,8px);
-    transition:opacity .2s ease,transform .2s ease;
-  }
-  .toast.show{opacity:1;transform:translate(-50%,0)}
-
-  @media (max-width:359px){
-    .top-bar{padding-left:12px;padding-right:10px;gap:4px}
-    .brand-word{font-size:27px}
-    .balance-chip{padding:0 7px;font-size:12px}
-    .wallet-btn{flex-basis:36px;width:36px}
-    .icon-btn{flex-basis:32px;width:32px}
-    .content{padding-left:12px;padding-right:12px}
-    .affiliate-card{padding:15px 13px 14px}
-    .referral-tools{flex-wrap:wrap}
-    .search-box{flex-basis:100%}
-    .sort-control{flex:1 1 100%;justify-content:space-between}
-  }
-</style>
-</head>
-<body>
-<div class="app">
-  <!-- Rainbet header -->
-  <div class="top-chrome">
-    <header class="top-bar">
-      <a class="brand" href="#" aria-label="Rainbet home"><span class="brand-word">Rainbet</span></a>
-
-      <button class="balance-chip" type="button" aria-label="Balance $0.00, open balance menu" data-toast="Available balance: $0.00">
-        <span>$0.00</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-
-      <button class="wallet-btn" type="button" aria-label="Open wallet" data-toast="Wallet balance: $0.00">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H17a2 2 0 0 1 2 2v1.5"/>
-          <path d="M4 7.5v9A2.5 2.5 0 0 0 6.5 19H19a1 1 0 0 0 1-1v-2.2"/>
-          <path d="M20 9.5h-4.2a2.75 2.75 0 0 0 0 5.5H20a1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1Z"/>
-          <circle cx="15.9" cy="12.25" r=".9" fill="currentColor" stroke="none"/>
-        </svg>
-      </button>
-
-      <button class="icon-btn" type="button" aria-label="Rewards, 1 new" data-toast="You have 1 reward ready to claim.">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="3.5" y="8" width="17" height="4" rx="1.3"/>
-          <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>
-          <path d="M12 8v13"/>
-          <path d="M12 8C10.6 4.8 6.2 4.4 6.2 7c0 1.4 2 1 5.8 1Zm0 0c1.4-3.2 5.8-3.6 5.8-1 0 1.4-2 1-5.8 1Z"/>
-        </svg>
-        <span class="gift-badge" aria-hidden="true"></span>
-      </button>
-
-      <button class="icon-btn" type="button" aria-label="Notifications" data-toast="You're all caught up — no new notifications.">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 6.5-2.5 7.5h17c0-1-2.5-1.5-2.5-7.5Z"/>
-          <path d="M9.7 19.5a2.4 2.4 0 0 0 4.6 0"/>
-        </svg>
-      </button>
-    </header>
-  </div>
-
-  <main class="content">
-    <!-- Affiliate Program -->
-    <section class="affiliate-card" aria-labelledby="affiliateTitle">
-      <div class="affiliate-head">
-        <div class="link-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M10.2 13.8a4.6 4.6 0 0 0 6.5 0l3-3a4.6 4.6 0 0 0-6.5-6.5l-1.5 1.5"/>
-            <path d="M13.8 10.2a4.6 4.6 0 0 0-6.5 0l-3 3a4.6 4.6 0 0 0 6.5 6.5l1.5-1.5"/>
-          </svg>
-        </div>
-        <div>
-          <h1 id="affiliateTitle">Affiliate Program</h1>
-          <p>Share Rainbet with your friends and earn as they play</p>
-        </div>
-      </div>
-
-      <div class="invite-fields">
-        <div class="field-row">
-          <div class="field-box" aria-label="Referral code"><span class="field-text">geologyshi</span></div>
-          <button class="pill-btn" id="setCodeBtn" type="button" data-copy="geologyshi" data-default-label="Set Code" data-done-label="Copied!">Set Code</button>
-        </div>
-        <div class="field-row">
-          <div class="field-box url-box" aria-label="Referral link"><span class="field-text">https://rainbet.com/?r=geologyshi</span></div>
-          <button class="pill-btn copy-btn" id="copyBtn" type="button" data-copy="https://rainbet.com/?r=geologyshi" data-default-label="Copy" data-done-label="Copied!" data-success="Referral link copied">Copy</button>
-        </div>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat">
-          <span class="stat-label">Total Referrals</span>
-          <strong class="stat-value">8</strong>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Total Wagered</span>
-          <strong class="stat-value">$13,134.22</strong>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Total Earnings</span>
-          <strong class="stat-value">$34.19</strong>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Pending Income</span>
-          <strong class="stat-value">$34.19</strong>
-          <button class="claim-btn" id="claimBtn" type="button">Claim</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Top Referrals -->
-    <section class="section" aria-labelledby="topReferralsTitle">
-      <div class="section-head">
-        <h2 class="section-title" id="topReferralsTitle">Top Referrals</h2>
-      </div>
-      <div class="row-list">
-        <div class="list-row">
-          <span class="user-name">hezzie362</span>
-          <span class="earning">$0.00</span>
-        </div>
-        <div class="list-row">
-          <span class="user-name">osamakenladen</span>
-          <span class="earning">$0.44</span>
-        </div>
-        <div class="list-row">
-          <span class="user-name">Bledatascl</span>
-          <span class="earning">$0.00</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Your Referrals -->
-    <section class="referrals-card" aria-labelledby="yourReferralsTitle">
-      <div class="section-head">
-        <h2 class="section-title" id="yourReferralsTitle">Your Referrals</h2>
-      </div>
-
-      <div class="referral-tools">
-        <div class="search-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <circle cx="10.8" cy="10.8" r="6.3"/>
-            <path d="m15.6 15.6 4.2 4.2"/>
-          </svg>
-          <input id="searchUsers" type="search" placeholder="Search Users" aria-label="Search users" autocomplete="off" spellcheck="false">
-        </div>
-
-        <div class="sort-control">
-          <span class="sort-prefix">Sort By:</span>
-          <span class="sort-value" id="sortValue">Date</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          <select id="sortSelect" aria-label="Sort referrals by">
-            <option value="date">Date</option>
-            <option value="earnings">Top Earnings</option>
-            <option value="name">Username</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="referral-list" id="referralList">
-        <div class="referral-row" data-name="kaimmm" data-order="1" data-amount="0">
-          <span class="user-name">kaimmm</span>
-          <span class="earning">$0.00</span>
-        </div>
-        <div class="referral-row" data-name="yungwet" data-order="2" data-amount="33.75">
-          <span class="user-name">yungwet</span>
-          <span class="earning">$33.75</span>
-        </div>
-        <div class="referral-row" data-name="LuckyStraw596" data-order="3" data-amount="0">
-          <span class="user-name">LuckyStraw596</span>
-          <span class="earning">$0.00</span>
-        </div>
-        <div class="referral-row" data-name="FriendlyOwl154" data-order="4" data-amount="0">
-          <span class="user-name">FriendlyOwl154</span>
-          <span class="earning">$0.00</span>
-        </div>
-        <div class="referral-row" data-name="SharpHatch867" data-order="5" data-amount="0">
-          <span class="user-name">SharpHatch867</span>
-          <span class="earning">$0.00</span>
-        </div>
-      </div>
-      <p class="empty-state" id="emptyState" hidden>No users found</p>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="footer-logo" aria-label="Rainbet">Rainbet</div>
-      <p class="footer-desc">Rainbet is owned and operated by Rain Group Ltd, Hamchako, Mutsamudu, Anjouan, Union of Comoros. Please gamble responsibly and only if you are 18 years or older.</p>
-
-      <div class="footer-emails">
-        <a href="mailto:support@rainbet.com">support@rainbet.com</a>
-        <a href="mailto:marketing@rainbet.com">marketing@rainbet.com</a>
-      </div>
-
-      <div class="payments" aria-label="Accepted payment methods">
-        <span class="coin interac" role="img" aria-label="Interac" title="Interac">interac</span>
-        <span class="coin btc" role="img" aria-label="Bitcoin" title="Bitcoin">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <g fill="#fff">
-              <path d="M8.2 5.1h5.1c2.2 0 3.7.9 3.7 2.8 0 1.4-.7 2.2-1.9 2.6 1.5.4 2.4 1.4 2.4 3 0 2.2-1.7 3.3-4.2 3.3H8.2V5.1zm2.3 1.9v2.7h2.3c1.1 0 1.8-.4 1.8-1.4s-.7-1.3-1.8-1.3h-2.3zm0 4.3v3h2.6c1.2 0 2-.5 2-1.5s-.8-1.5-2-1.5h-2.6z"/>
-              <rect x="10.1" y="3.2" width="1.4" height="2.2" rx=".5"/>
-              <rect x="13.2" y="3.2" width="1.4" height="2.2" rx=".5"/>
-              <rect x="10.1" y="16.4" width="1.4" height="2.2" rx=".5"/>
-              <rect x="13.2" y="16.4" width="1.4" height="2.2" rx=".5"/>
-            </g>
-          </svg>
-        </span>
-        <span class="coin eth" role="img" aria-label="Ethereum" title="Ethereum">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path fill="#fff" opacity=".96" d="M12 2.3 6 12.1l6 3.5 6-3.5-6-9.8z"/>
-            <path fill="#fff" opacity=".68" d="m12 16.8-5.9-3.5 5.9 8.4 5.9-8.4-5.9 3.5z"/>
-          </svg>
-        </span>
-        <span class="coin trx" role="img" aria-label="Tron" title="Tron">
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-linejoin="round">
-            <path d="M4.2 4.9 19.9 7.7 9.1 19.1 4.2 4.9z" stroke-width="1.7"/>
-            <path d="M4.2 4.9 19.9 7.7 12.9 11.3 9.1 19.1M8.8 10.1l11.1-2.4M12.9 11.3l-3.8 7.8" stroke-width="1.15" opacity=".9"/>
-          </svg>
-        </span>
-        <span class="coin ltc" role="img" aria-label="Litecoin" title="Litecoin">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <text x="12" y="18.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#fff">Ł</text>
-          </svg>
-        </span>
-        <span class="coin sol" role="img" aria-label="Solana" title="Solana">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <defs>
-              <linearGradient id="solGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#9945ff"/>
-                <stop offset="1" stop-color="#14f195"/>
-              </linearGradient>
-            </defs>
-            <g fill="url(#solGrad)">
-              <path d="M7.2 5.4c.2-.2.5-.4.9-.4h10.7c.5 0 .8.6.4 1l-2 2c-.2.2-.5.3-.8.3H5.7c-.5 0-.8-.6-.4-1l1.9-1.9z"/>
-              <path d="M16.8 10.5c-.2-.2-.5-.3-.8-.3H5.3c-.5 0-.8.6-.4 1l2 2c.2.2.5.3.8.3h10.7c.5 0 .8-.6.4-1l-2-2z"/>
-              <path d="M7.2 17.4c.2-.2.5-.3.9-.3h10.7c.5 0 .8.6.4 1l-2 2c-.2.2-.5.3-.8.3H5.7c-.5 0-.8-.6-.4-1l1.9-2z"/>
-            </g>
-          </svg>
-        </span>
-        <span class="coin usdc" role="img" aria-label="USD Coin" title="USD Coin">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6.4 7.5a7.5 7.5 0 0 0 0 9M17.6 7.5a7.5 7.5 0 0 1 0 9" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
-            <text x="12" y="16.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="800" fill="#fff">$</text>
-          </svg>
-        </span>
-        <span class="more-crypto">&amp; more...</span>
-      </div>
-
-      <div class="trust-badges">
-        <span class="trust-badge badge-18"><span class="age" aria-hidden="true">18+</span>Responsible Gambling</span>
-        <span class="trust-badge badge-shield">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3 5 5.8v5.5c0 4.4 2.9 7.8 7 9.7 4.1-1.9 7-5.3 7-9.7V5.8L12 3Z"/>
-            <path d="m9 12 2.1 2.1L15.3 10"/>
-          </svg>
-          Provably Fair
-        </span>
-        <span class="trust-badge badge-licensed">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"/>
-            <path d="m8.2 12.2 2.5 2.5 5.2-5.3"/>
-          </svg>
-          Licensed
-        </span>
-        <span class="trust-badge gamecheck">
-          <span class="gc-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
-          </span>
-          GAMECHECK
-        </span>
-      </div>
-
-      <p class="copyright">Copyright © 2026 Rainbet. All rights reserved.</p>
-    </footer>
-  </main>
-
-  <!-- Support chat bubble + popover -->
-  <div class="chat-panel" id="chatPanel" aria-hidden="true">
-    <div class="chat-head">
-      <span class="chat-avatar" aria-hidden="true">R</span>
-      <div>
-        <strong>Rainbet Support</strong>
-        <span>Typically replies in a few minutes</span>
-      </div>
-    </div>
-    <p>Hi there! How can we help you today?</p>
-    <button class="chat-start" type="button" data-toast="Support chat isn't connected in this preview.">Start a chat</button>
-  </div>
-  <button class="chat-bubble" id="chatBubble" type="button" aria-label="Open support chat" aria-expanded="false" aria-controls="chatPanel">
-    <svg class="icon-chat" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M12 3.5c-4.9 0-8.8 3.4-8.8 7.7 0 2.2.9 4.1 2.4 5.5-.2 1.2-.8 2.2-1.6 3-.3.3 0 .8.4.7 1.7-.1 3.2-.7 4.3-1.5.9.3 2 .5 3.3.5 4.9 0 8.8-3.4 8.8-7.7S16.9 3.5 12 3.5Z"/>
-    </svg>
-    <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-  </button>
-</div>
-
-<!-- Safari bubble bar -->
-<nav class="safari-bar" aria-label="Safari browser bar">
-  <div class="safari-controls">
-    <button class="safari-icon-btn safari-back" type="button" aria-label="Back">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5 7 12l7.5 7.5"/></svg>
-    </button>
-
-    <div class="safari-pill">
-      <button class="safari-pill-btn" type="button" aria-label="Page menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      <span class="safari-address" aria-label="Address: rainbet.com">rainbet.com</span>
-      <button class="safari-pill-btn" type="button" aria-label="Reload page">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="23 4 23 10 17 10"/>
-          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
-        </svg>
-      </button>
-    </div>
-
-    <button class="safari-icon-btn safari-tabs" type="button" aria-label="Open tabs">
-      <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
-        <rect x="4.5" y="4" width="15.5" height="15.5" rx="3.6" stroke="currentColor" stroke-width="2" opacity=".85"/>
-        <rect x="9" y="9.5" width="14.5" height="14.5" rx="3.3" fill="currentColor"/>
-      </svg>
-    </button>
-  </div>
-  <div class="home-indicator" aria-hidden="true"></div>
-</nav>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#181a2f">
+<title>Affiliate Program | Rainbet</title>
 
 <script>
-(function () {
-  'use strict';
+const CONFIG = {
+  balance: 0.00,
+  totalReferrals: 8,
+  totalWagered: 13134.22,
+  totalEarnings: 34.19,
+  pendingIncome: 34.19,
+  promoCode: "geologyshi",
 
-  /* Toast */
-  var toastEl = document.getElementById('toast');
-  var toastTimer = null;
-  function showToast(message) {
-    if (!toastEl || !message) return;
-    toastEl.textContent = message;
-    toastEl.classList.add('show');
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(function () {
-      toastEl.classList.remove('show');
-    }, 2200);
-  }
+  get refURL() {
+    return "https://rainbet.com/?r=" + encodeURIComponent(this.promoCode);
+  },
 
-  /* Copy helper: async Clipboard API with a legacy fallback for local files */
-  function legacyCopy(text) {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    ta.setSelectionRange(0, ta.value.length);
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
-    ta.remove();
-    return ok;
-  }
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text).then(function () {
-        return true;
-      }).catch(function () {
-        return legacyCopy(text);
-      });
-    }
-    return Promise.resolve(legacyCopy(text));
-  }
-
-  /* Set Code + Copy buttons */
-  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
-    var defaultLabel = btn.dataset.defaultLabel || btn.textContent;
-    btn.dataset.defaultLabel = defaultLabel;
-    var resetTimer = null;
-    btn.addEventListener('click', function () {
-      var value = btn.dataset.copy;
-      copyText(value).then(function (ok) {
-        if (!ok) {
-          showToast('Could not copy automatically — please select and copy it manually.');
-          return;
-        }
-        btn.textContent = btn.dataset.doneLabel || 'Copied!';
-        window.clearTimeout(resetTimer);
-        resetTimer = window.setTimeout(function () {
-          btn.textContent = btn.dataset.defaultLabel;
-        }, 1500);
-        if (btn.dataset.success) {
-          showToast(btn.dataset.success);
-        } else {
-          showToast(value.indexOf('http') === 0 ? 'Referral link copied' : 'Referral code copied');
-        }
-      });
-    });
-  });
-
-  /* Claim */
-  var claimBtn = document.getElementById('claimBtn');
-  if (claimBtn) {
-    claimBtn.addEventListener('click', function () {
-      showToast('Claim request for $34.19 submitted.');
-    });
-  }
-
-  /* Generic toast triggers */
-  document.addEventListener('click', function (e) {
-    var trigger = e.target.closest ? e.target.closest('[data-toast]') : null;
-    if (trigger) showToast(trigger.dataset.toast);
-  });
-
-  /* Referral search + sort */
-  var searchInput = document.getElementById('searchUsers');
-  var sortSelect = document.getElementById('sortSelect');
-  var sortValue = document.getElementById('sortValue');
-  var referralList = document.getElementById('referralList');
-  var emptyState = document.getElementById('emptyState');
-  var rows = Array.prototype.slice.call(document.querySelectorAll('#referralList .referral-row'));
-
-  function applyFilter() {
-    if (!searchInput) return;
-    var query = searchInput.value.trim().toLowerCase();
-    var visible = 0;
-    rows.forEach(function (row) {
-      var matches = !query || row.dataset.name.toLowerCase().indexOf(query) !== -1;
-      row.hidden = !matches;
-      if (matches) visible += 1;
-    });
-    if (emptyState) emptyState.hidden = visible !== 0;
-  }
-
-  if (searchInput) searchInput.addEventListener('input', applyFilter);
-
-  if (sortSelect && referralList && sortValue) {
-    var sorters = {
-      date: function (a, b) {
-        return Number(a.dataset.order) - Number(b.dataset.order);
-      },
-      earnings: function (a, b) {
-        return Number(b.dataset.amount) - Number(a.dataset.amount) || Number(a.dataset.order) - Number(b.dataset.order);
-      },
-      name: function (a, b) {
-        return a.dataset.name.toLowerCase().localeCompare(b.dataset.name.toLowerCase());
-      }
-    };
-    sortSelect.addEventListener('change', function () {
-      var mode = sortSelect.value;
-      sortValue.textContent = sortSelect.options[sortSelect.selectedIndex].text;
-      rows.slice().sort(sorters[mode] || sorters.date).forEach(function (row) {
-        referralList.appendChild(row);
-      });
-    });
-  }
-
-  /* Floating support chat */
-  var chatBubble = document.getElementById('chatBubble');
-  var chatPanel = document.getElementById('chatPanel');
-  function setChat(open) {
-    if (!chatBubble || !chatPanel) return;
-    chatBubble.classList.toggle('is-open', open);
-    chatPanel.classList.toggle('is-open', open);
-    chatBubble.setAttribute('aria-expanded', String(open));
-    chatBubble.setAttribute('aria-label', open ? 'Close support chat' : 'Open support chat');
-    chatPanel.setAttribute('aria-hidden', String(!open));
-  }
-  if (chatBubble && chatPanel) {
-    chatBubble.addEventListener('click', function () {
-      setChat(!chatBubble.classList.contains('is-open'));
-    });
-    document.addEventListener('click', function (e) {
-      if (!chatBubble.classList.contains('is-open')) return;
-      if (chatBubble.contains(e.target) || chatPanel.contains(e.target)) return;
-      setChat(false);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') setChat(false);
-    });
-  }
-})();
+  referrals: [
+    { username: "kaimmm", amount: 0.00 },
+    { username: "yungwet", amount: 33.75 },
+    { username: "LuckyStraw596", amount: 0.00 },
+    { username: "FriendlyOwl154", amount: 0.00 },
+    { username: "SharpHatch867", amount: 0.00 },
+    { username: "hezzie362", amount: 0.00 },
+    { username: "osamakenladen", amount: 0.44 },
+    { username: "Bledatascl", amount: 0.00 }
+  ]
+};
 </script>
+
+<style>
+:root {
+  color-scheme: dark;
+  font-size: min(.226244344vw, 1.2px);
+  --top: env(safe-area-inset-top, 0px);
+  --bottom: env(safe-area-inset-bottom, 0px);
+  --header: calc(70rem + var(--top));
+  --dock: calc(162rem + max(18rem, var(--bottom)));
+  --background: #111223;
+  --card: #20213d;
+  --field: #2b304e;
+  --green: #3ecc53;
+  --mint: #89ff9f;
+  --muted: #b1b3cc;
+  --line: #ffffff09;
+  background: var(--background);
+  scroll-padding-top: calc(var(--header) + 14rem);
+  scroll-padding-bottom: calc(var(--dock) + 18rem);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: #f6f7ff;
+  font: 500 16rem/1.4 Montserrat, "Avenir Next", "Century Gothic", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  letter-spacing: .1rem;
+}
+
+button, input, select {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: transparent;
+  min-width: 0;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+button, select, summary {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button:active {
+  filter: brightness(.84);
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2rem solid #8ee7ff;
+  outline-offset: 2rem;
+}
+
+input:focus {
+  outline: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+svg {
+  width: 1em;
+  height: 1em;
+  display: block;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+h1, h2, p {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.wrap {
+  width: min(100%, 442rem);
+  margin-inline: auto;
+}
+
+.header {
+  position: fixed;
+  z-index: 10;
+  inset: 0 0 auto;
+  background: #181a2f;
+  padding-top: var(--top);
+  border-bottom: 1rem solid #ffffff07;
+}
+
+.header .wrap {
+  height: 70rem;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 0 17rem;
+}
+
+.brand {
+  width: 127rem;
+  height: 47rem;
+  color: #fff;
+  margin-left: -2rem;
+}
+
+.cash {
+  position: absolute;
+  left: 50.7%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6rem;
+  height: 53rem;
+}
+
+.balance {
+  min-width: 90rem;
+  background: #212443;
+  border-radius: 6rem;
+  padding: 0 12rem;
+  gap: 6rem;
+  font-size: 15rem;
+  white-space: nowrap;
+}
+
+.balance svg {
+  color: #505573;
+  font-size: 17rem;
+  stroke-width: 2.6;
+}
+
+.wallet {
+  width: 53rem;
+  border-radius: 6rem;
+  background: var(--green);
+  color: white;
+  font-size: 22rem;
+  box-shadow: inset 0 -6rem #e8ffec, 0 2rem 7rem #0003;
+}
+
+.actions {
+  display: flex;
+  gap: 2rem;
+  margin-left: auto;
+}
+
+.actions button {
+  width: 41rem;
+  height: 48rem;
+  position: relative;
+  font-size: 25rem;
+  color: #e3e1ff;
+}
+
+.dot {
+  position: absolute;
+  top: 5rem;
+  right: 2rem;
+  width: 13rem;
+  height: 13rem;
+  background: #ff4154;
+  border: 2rem solid #181a2f;
+  border-radius: 50%;
+}
+
+.header.long .brand {
+  width: 103rem;
+}
+
+.header.long .balance {
+  font-size: 13rem;
+  padding: 0 7rem;
+}
+
+.header.long .wallet {
+  width: 45rem;
+}
+
+main {
+  padding-top: var(--header);
+}
+
+.hero {
+  position: relative;
+  padding: 34rem 22rem 31rem;
+  background:
+    radial-gradient(ellipse at 96% 137%, #326f44 0, transparent 61%),
+    linear-gradient(160deg, #20243c 4%, #202f3d 49%, #253f40);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2rem;
+  background: linear-gradient(90deg, transparent, #51d66699, transparent);
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  font-size: 26rem;
+  font-weight: 750;
+  line-height: 33rem;
+  letter-spacing: -.45rem;
+  gap: 8rem;
+}
+
+h1 span {
+  width: 28rem;
+  height: 28rem;
+  display: grid;
+  place-items: center;
+  background: #42df731a;
+  color: #93f7ae;
+  border-radius: 6rem;
+}
+
+h1 svg {
+  font-size: 29rem;
+  stroke-width: 2.55;
+}
+
+.hero p {
+  font-size: 16rem;
+  line-height: 22rem;
+  color: #e1e4f6;
+  margin: 21rem 0 35rem;
+}
+
+.field, .value, .search, .select, .row:nth-child(odd) {
+  display: flex;
+  align-items: center;
+  min-height: 53rem;
+  border-radius: 6rem;
+  background: var(--field);
+  box-shadow: inset 0 0 0 1rem var(--line);
+}
+
+.field {
+  height: 53rem;
+  gap: 7rem;
+  padding: 0 10rem 0 19rem;
+  background: #39486180;
+}
+
+.field + .field {
+  margin-top: 9rem;
+}
+
+.field input, .search input {
+  flex: 1;
+  width: 0;
+  font-size: 15rem;
+}
+
+.field:focus-within, .search:focus-within {
+  box-shadow: inset 0 0 0 1.5rem #89ff9faa;
+}
+
+.primary {
+  height: 38rem;
+  padding: 0 23rem;
+  border-radius: 6rem;
+  background: var(--green);
+  color: white;
+  font-size: 14.5rem;
+  white-space: nowrap;
+  flex: none;
+  box-shadow: 0 1rem 4rem #0001;
+}
+
+#save {
+  min-width: 111rem;
+}
+
+#copy {
+  min-width: 83rem;
+}
+
+.stats {
+  background: var(--card);
+  padding: 21rem 22rem 23rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12rem 13rem;
+  border-bottom: 1rem solid #ffffff0b;
+}
+
+.stat {
+  min-width: 0;
+  color: var(--muted);
+  font-size: 14rem;
+  line-height: 20rem;
+}
+
+.value {
+  gap: 4rem;
+  margin-top: 7rem;
+  padding: 0 10rem 0 18rem;
+  color: #f7fbff;
+  font-size: 15rem;
+  white-space: nowrap;
+}
+
+.value svg {
+  color: var(--mint);
+  font-size: 19rem;
+  margin-right: 4rem;
+}
+
+.currency {
+  color: var(--mint);
+  font-weight: 650;
+}
+
+.pending {
+  padding-inline: 12rem 8rem;
+  gap: 3rem;
+}
+
+#claim {
+  margin-left: auto;
+  padding: 0 15rem;
+  font-size: 13.5rem;
+}
+
+.pending.tight {
+  padding-left: 6rem;
+  font-size: 12rem;
+}
+
+.pending.tight button {
+  padding: 0 8rem;
+}
+
+.refs {
+  margin: 30rem 18rem 52rem;
+  padding: 24rem 22rem 26rem;
+  background: var(--card);
+  border: 1rem solid #ffffff06;
+  border-radius: 7rem;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 10rem;
+  font-size: 19rem;
+  line-height: 24rem;
+  font-weight: 650;
+}
+
+h2::before {
+  content: "";
+  height: 20rem;
+  width: 4rem;
+  background: #46d85c;
+  border-radius: 4rem;
+}
+
+.search, .select {
+  background: #242945;
+}
+
+.search {
+  margin: 14rem 0 13rem;
+  padding: 0 12rem;
+  gap: 13rem;
+  color: #616889;
+}
+
+.search svg {
+  font-size: 20rem;
+  stroke-width: 2.6;
+}
+
+.search input {
+  color: #fff;
+}
+
+.search input::placeholder {
+  color: #8d92b1;
+  opacity: 1;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 17rem;
+  color: var(--muted);
+  font-size: 14rem;
+}
+
+.select {
+  position: relative;
+  flex: 1;
+  color: #fff;
+}
+
+.select svg {
+  position: absolute;
+  right: 11rem;
+  font-size: 15rem;
+  pointer-events: none;
+}
+
+select {
+  width: 100%;
+  height: 53rem;
+  padding-left: 19rem;
+  background: #242945;
+  border-radius: 6rem;
+  font-size: 15rem;
+}
+
+.column, .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.column {
+  height: 56rem;
+  padding: 9rem 9rem 0;
+  color: #747896;
+  font-size: 14.5rem;
+}
+
+.row {
+  min-height: 53rem;
+  padding: 0 18rem;
+  font-size: 16rem;
+  gap: 10rem;
+}
+
+.row:nth-child(odd) {
+  background: #282d49;
+}
+
+.row + .row {
+  margin-top: 3rem;
+}
+
+.row span {
+  overflow-wrap: anywhere;
+}
+
+.row output {
+  color: var(--mint);
+  white-space: nowrap;
+}
+
+#empty {
+  padding: 19rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+footer {
+  border-top: 1rem solid #ffffff0b;
+  padding: 50rem 40rem calc(52rem + var(--dock));
+  background: #15182b;
+}
+
+footer .brand {
+  width: 136rem;
+  height: 50rem;
+}
+
+.about {
+  color: #a0a2ba;
+  font-size: 15rem;
+  line-height: 21.5rem;
+  letter-spacing: .1rem;
+  margin: 19rem 0 43rem;
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 6rem;
+  margin-bottom: 9rem;
+  font-size: 15rem;
+  line-height: 21rem;
+}
+
+.contact svg {
+  color: #71b3e6;
+  font-size: 18rem;
+}
+
+.socials {
+  display: flex;
+  gap: 12rem;
+  margin: 36rem 0 31rem;
+}
+
+.socials span {
+  width: 46rem;
+  height: 46rem;
+  display: grid;
+  place-items: center;
+  border: 1rem solid #ffffff1a;
+  background: #191c31;
+  border-radius: 50%;
+  font-size: 20rem;
+}
+
+details {
+  border-radius: 5rem;
+  background: #1e2134;
+}
+
+summary {
+  height: 66rem;
+  padding: 0 26rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  font-size: 16rem;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary svg {
+  font-size: 21rem;
+  stroke-width: 2.5;
+}
+
+details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+details a {
+  display: block;
+  padding: 0 26rem 17rem;
+  color: var(--muted);
+  font-size: 15rem;
+}
+
+.payments {
+  display: grid;
+  grid-template-columns: repeat(5, 53rem);
+  justify-content: space-between;
+  align-items: center;
+  row-gap: 17rem;
+  margin: 35rem 0 33rem;
+  border-top: 1rem solid #ffffff10;
+  padding-top: 35rem;
+}
+
+.coin {
+  width: 53rem;
+  height: 53rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: Arial, sans-serif;
+  font-size: 35rem;
+  font-weight: 700;
+  color: #fff;
+  overflow: hidden;
+}
+
+.coin svg {
+  width: 39rem;
+  height: 39rem;
+  stroke: none;
+}
+
+.interac {
+  background: #fbb922;
+  color: #171717;
+  border-radius: 5rem;
+  font-size: 14rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -.9rem;
+}
+
+.btc { background: #e98b26; }
+.eth { background: #566bd7; }
+.trx { background: #020204; }
+.ltc { background: #aaaab0; font-style: italic; }
+.sol { background: #171920; }
+.ton { background: #1298df; }
+.link { background: #3b49c8; }
+.xrp { background: #000; }
+.ada { background: #345abcd; }
+.bnb { background: #ecb52a; }
+
+.more {
+  grid-column: span 4;
+  color: #747990;
+  font-size: 15rem;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: 13rem;
+  height: 71rem;
+  padding: 0 23rem;
+  border-radius: 5rem;
+  background: linear-gradient(#1c2035, #1b2034);
+  box-shadow: inset 0 0 0 1rem #ffffff07;
+  font-size: 15rem;
+}
+
+.badge + .badge {
+  margin-top: 17rem;
+}
+
+.badge svg {
+  font-size: 36rem;
+}
+
+.license-mark {
+  width: 45rem;
+  text-align: center;
+  font: 700 7rem/1.2 Arial, sans-serif;
+  color: #52d286;
+}
+
+.license-mark b {
+  display: block;
+  margin-inline: auto;
+  color: white;
+  background: #80162e;
+  border-radius: 50%;
+  width: 23rem;
+  height: 23rem;
+  line-height: 23rem;
+  font-size: 19rem;
+  margin-bottom: 3rem;
+}
+
+.gamecheck {
+  display: flex;
+  align-items: center;
+  height: 30rem;
+  border: 1rem solid #24674e;
+  padding-right: 12rem;
+  border-radius: 30rem;
+  font: 400 13rem Arial, sans-serif;
+  letter-spacing: .7rem;
+}
+
+.gamecheck i {
+  display: grid;
+  place-items: center;
+  height: 44rem;
+  width: 44rem;
+  border-radius: 50%;
+  background: #087b46;
+  color: white;
+  font: 900 35rem Arial, sans-serif;
+  margin-right: 8rem;
+}
+
+.copyright {
+  font-size: 15rem;
+  line-height: 21rem;
+  color: #686d8b;
+  margin-top: 53rem;
+  padding-top: 35rem;
+  border-top: 1rem solid #ffffff10;
+}
+
+.dock {
+  position: fixed;
+  z-index: 9;
+  inset: auto 0 0;
+  background: rgba(22, 23, 43, .96);
+  backdrop-filter: blur(23px);
+  -webkit-backdrop-filter: blur(23px);
+  padding-bottom: max(18rem, var(--bottom));
+  box-shadow: 0 -1rem #ffffff08;
+}
+
+.dock .wrap {
+  position: relative;
+}
+
+.nav {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  height: 74rem;
+  align-items: center;
+}
+
+.nav button {
+  height: 100%;
+  flex-direction: column;
+  font-size: 13.5rem;
+  gap: 4rem;
+  color: #cbcde1;
+}
+
+.nav svg {
+  font-size: 21rem;
+  color: #f8f8ff;
+  stroke-width: 2.2;
+}
+
+.nav button:last-child {
+  width: 48rem;
+  height: 48rem;
+  margin: auto;
+  border-radius: 50%;
+  background: #252744;
+}
+
+.nav button:last-child svg {
+  font-size: 20rem;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 9rem;
+  height: 88rem;
+  padding: 0 37rem 4rem;
+}
+
+.glass {
+  height: 53rem;
+  min-width: 53rem;
+  border: 1rem solid #ffffff12;
+  border-radius: 29rem;
+  background: linear-gradient(170deg, #313653bf, #272d49d9);
+  box-shadow: 0 3rem 9rem #06081438, inset 0 1rem #ffffff09;
+  font: 600 19rem/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.glass > svg {
+  font-size: 27rem;
+  stroke-width: 2.3;
+}
+
+.address {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  min-width: 0;
+}
+
+.address button {
+  width: 51rem;
+  height: 100%;
+  flex-shrink: 0;
+  font-size: 23rem;
+}
+
+#location {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  text-align: center;
+  font-size: 18rem;
+}
+
+.home {
+  position: absolute;
+  bottom: 7rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 142rem;
+  height: 5rem;
+  border-radius: 4rem;
+  background: white;
+}
+
+.chat {
+  position: absolute;
+  right: 31rem;
+  top: -59rem;
+  width: 49rem;
+  height: 49rem;
+  border-radius: 50%;
+  background: #0874d5;
+  color: #c3d4db;
+  font-size: 26rem;
+  box-shadow: 0 3rem 12rem #0002;
+}
+
+dialog {
+  width: min(370rem, 92vw);
+  padding: 24rem;
+  color: #f5f6ff;
+  background: #20243e;
+  border: 1rem solid #ffffff15;
+  border-radius: 15rem;
+  font-size: 16rem;
+  box-shadow: 0 16rem 70rem #0006;
+}
+
+dialog::backdrop {
+  background: #06071aa6;
+}
+
+dialog h2 {
+  margin-bottom: 22rem;
+  padding-right: 29rem;
+}
+
+dialog p {
+  color: #cdd0e1;
+  line-height: 1.6;
+}
+
+dialog a {
+  display: block;
+  background: #2b304e;
+  padding: 13rem;
+  margin-top: 8rem;
+  border-radius: 6rem;
+}
+
+.close {
+  position: absolute;
+  right: 14rem;
+  top: 13rem;
+  height: 41rem;
+  width: 41rem;
+  font-size: 27rem;
+}
+
+#toast {
+  position: fixed;
+  bottom: calc(var(--dock) + 14rem);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #323853;
+  color: white;
+  padding: 10rem 18rem;
+  border-radius: 9rem;
+  font-size: 15rem;
+  z-index: 20;
+  box-shadow: 0 3rem 13rem #0003;
+  text-align: center;
+}
+
+@media (pointer: coarse) {
+  .field input:focus, .search input:focus, select:focus {
+    font-size: max(16px, 15rem);
+  }
+}
+
+@media (max-height: 550px) and (orientation: landscape) {
+  :root { --dock: 72rem; }
+  .toolbar, .home { display: none; }
+  .nav { height: 72rem; }
+  .dock { padding: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+
+<symbol id="logo" viewBox="0 0 137 50">
+  <g stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="4.4" d="M7 8C18 17 26 36 15 38C1 42 3 24 13 13C28-3 45 5 40 19C38 26 31 29 26 28C32 34 34 49 47 42"/>
+    <path stroke-width="1.5" d="M10 29Q10 36 15 36"/>
+    <path stroke-width="4.1" d="M55 22C49 17 39 34 45 34C50 35 54 26 55 22L53 31Q53 38 62 30M64 22L61 31Q61 38 70 30M73 22L70 34M72 28Q80 15 81 24L79 31Q79 38 88 30M87 32Q91 6 96 10C101 13 89 25 88 27C96 16 100 21 98 27Q96 36 89 34Q96 37 105 29M105 29Q116 26 113 22C110 18 103 25 105 31Q108 40 121 29M126 14L121 31Q121 39 131 31M119 22H130"/>
+    <path fill="currentColor" stroke="none" d="M65 7 67 10 70 8 69 11 73 10 69 14 65 12Z"/>
+    <circle cx="66" cy="16" r="2.5" stroke="none" fill="currentColor"/>
+  </g>
+</symbol>
+
+<symbol id="down" viewBox="0 0 24 24">
+  <path d="m5.5 9 6.5 6.5L18.5 9"/>
+</symbol>
+
+<symbol id="wallet" viewBox="0 0 24 24">
+  <path d="M20 5H5a1 1 0 1 1 0-2h13"/>
+  <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M2 4Q2 6 5 6H21V20H5Q2 20 2 17ZM16 13a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0"/>
+</symbol>
+
+<symbol id="gift" viewBox="0 0 24 24">
+  <path d="M12 8C12-1 1 2 6 7Q8 8 12 8C12 0 22 1 18 6Q16 8 12 8Z"/>
+  <path fill="currentColor" stroke="none" d="M1.5 8h9.3v4H1.5zm11.7 0h9.3v4h-9.3zm-10.4 5h8v9h-8zm10.4 0h8v9h-8z"/>
+</symbol>
+
+<symbol id="bell" viewBox="0 0 24 24">
+  <path d="M4 17.5h16c-3-3-1-8-3.1-11.2a6 6 0 0 0-9.8 0C5 9.5 7 14.5 4 17.5ZM10 20q2 2.5 4 0"/>
+</symbol>
+
+<symbol id="chain" viewBox="0 0 24 24">
+  <path d="m9.5 14.5a5 5 0 0 0 7.1 0l4-4a5 5 0 0 0-7.1-7.1l-1.6 1.5m2.6 4.6a5 5 0 0 0-7.1 0l-4 4a5 5 0 0 0 7.1 7.1l1.6-1.5"/>
+</symbol>
+
+<symbol id="people" viewBox="0 0 24 24">
+  <g fill="currentColor" stroke="none">
+    <circle cx="12" cy="6" r="3.3"/>
+    <circle cx="4.6" cy="7.6" r="2.5"/>
+    <circle cx="19.4" cy="7.6" r="2.5"/>
+    <path d="M6 18a6 8 0 0 1 12 0q-6 4-12 0ZM.5 16q0-6 6-5-2 2-2 6Zm23 0q0-6-6-5 2 2 2 6Z"/>
+  </g>
+</symbol>
+
+<symbol id="search" viewBox="0 0 24 24">
+  <circle cx="10" cy="10" r="6.5"/>
+  <path d="m15 15 6 6"/>
+</symbol>
+
+<symbol id="mail" viewBox="0 0 24 24">
+  <rect x="1" y="4" width="22" height="16" rx="1.3" fill="currentColor" stroke="none"/>
+  <path d="m1 5 11 9L23 5M1 20l8-8m6 0 8 8" stroke="#15182b" stroke-width="1.1"/>
+</symbol>
+
+<symbol id="hands" viewBox="0 0 24 24">
+  <path d="m1 10 6-6 3 2-5 6zm22 0-6-6-3 2 5 6zM5 16l2-2m1 5 2-2m1 4 2-2m5-4-5-5-2 2c-3 2-4-1-3-2l4-4 3 1m-1 7 3 3m-5-1 3 3" stroke-width="2.5"/>
+</symbol>
+
+<symbol id="menu" viewBox="0 0 24 24">
+  <path d="M3 6h18M3 12h18M3 18h9"/>
+</symbol>
+
+<symbol id="casino" viewBox="0 0 24 24">
+  <g fill="currentColor" stroke="none">
+    <circle cx="7" cy="16" r="5"/>
+    <circle cx="16.6" cy="16" r="4.4"/>
+    <path d="M10 3q8 0 10 6-9 1-10-6Z"/>
+  </g>
+  <path d="m7 12 3-8 6 9"/>
+</symbol>
+
+<symbol id="sports" viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/>
+  <path d="M3 7q12-2 17 11M6 20Q7 9 18 4M2 13Q11 8 9 2m3 20q0-11 10-12" stroke="#17192e" stroke-width="1.1"/>
+</symbol>
+
+<symbol id="messages" viewBox="0 0 24 24">
+  <path fill="currentColor" stroke="#17192e" stroke-width="1" d="M3 16 1 20l5-1a8.5 8.5 0 1 0-3-3Zm18 3 2 4-5-1a7.5 7.5 0 1 1 3-3Z"/>
+</symbol>
+
+<symbol id="account" viewBox="0 0 24 24">
+  <circle cx="12" cy="8" r="4.4" fill="currentColor" stroke="none"/>
+  <path d="M4 21a8 8 0 0 1 16 0Z" fill="currentColor" stroke="none"/>
+</symbol>
+
+<symbol id="headset" viewBox="0 0 24 24">
+  <path d="M3 15v-3a9 9 0 0 1 18 0v7q0 3-3 3h-5"/>
+  <path d="M3 12h4v6H4q-1 0-1-1Zm18 0h-4v6h4Z" fill="currentColor"/>
+</symbol>
+
+<symbol id="age" viewBox="0 0 36 36">
+  <path d="M34 17A16 16 0 1 1 26 4M31 5v8m-4-4h8" stroke-width="2.6"/>
+  <text x="6" y="25" font-family="Arial" font-weight="bold" font-size="20" stroke="none" fill="currentColor">18</text>
+</symbol>
+
+<symbol id="shield" viewBox="0 0 36 36">
+  <path fill="currentColor" stroke="none" d="M18 1q6 4 14 4l1 11q0 11-15 18Q3 27 3 16L4 5q8 0 14-4"/>
+  <path d="m12 17 4 4 9-10" stroke="#1b2034" stroke-width="3.2"/>
+</symbol>
+
+</defs>
+</svg>
+
+<header class="header">
+  <div class="wrap">
+    <a href="#program" aria-label="Rainbet home">
+      <svg class="brand" viewBox="0 0 137 50">
+        <use href="#logo"/>
+      </svg>
+    </a>
+
+    <div class="cash">
+      <button class="balance" data-panel="Balance" aria-label="Balance">
+        <span id="balance"></span>
+        <svg><use href="#down"/></svg>
+      </button>
+      <button class="wallet" data-panel="Wallet" aria-label="Wallet">
+        <svg><use href="#wallet"/></svg>
+      </button>
+    </div>
+
+    <div class="actions">
+      <button data-panel="Rewards" aria-label="Rewards">
+        <svg><use href="#gift"/></svg>
+        <span class="dot"></span>
+      </button>
+      <button data-panel="Notifications" aria-label="Notifications">
+        <svg><use href="#bell"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="program">
+
+  <section class="hero">
+    <h1>
+      <span><svg><use href="#chain"/></svg></span>
+      Affiliate Program
+    </h1>
+
+    <p>Share Rainbet with your friends and earn as they<br>play</p>
+
+    <form id="promo" class="field">
+      <input id="code" required maxlength="48" autocorrect="off"
+        autocapitalize="none" spellcheck="false"
+        autocomplete="off" aria-label="Promo code">
+      <button id="save" class="primary">Set Code</button>
+    </form>
+
+    <div class="field">
+      <input id="url" aria-label="Referral link" readonly>
+      <button id="copy" class="primary">Copy</button>
+    </div>
+  </section>
+
+  <section class="stats" id="totals" aria-label="Affiliate statistics">
+    <div class="stat">
+      Total Referrals
+      <div class="value">
+        <svg><use href="#people"/></svg>
+        <output id="totalReferrals"></output>
+      </div>
+    </div>
+
+    <div class="stat">
+      Total Wagered
+      <div class="value">
+        <span class="currency">$</span>
+        <output id="totalWagered"></output>
+      </div>
+    </div>
+
+    <div class="stat">
+      Total Earnings
+      <div class="value">
+        <span class="currency">$</span>
+        <output id="totalEarnings"></output>
+      </div>
+    </div>
+
+    <div class="stat">
+      Pending Income
+      <div class="value pending">
+        <span class="currency">$</span>
+        <output id="pendingIncome"></output>
+        <button class="primary" id="claim">Claim</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="refs" id="referrals">
+    <h2>Top Referrals</h2>
+
+    <label class="search">
+      <svg><use href="#search"/></svg>
+      <input id="query" type="search" placeholder="Search Users"
+        aria-label="Search Users" autocomplete="off" autocapitalize="none">
+    </label>
+
+    <label class="sort">
+      Sort By:
+      <span class="select">
+        <select id="order">
+          <option>Date</option>
+          <option>Income</option>
+          <option>User</option>
+        </select>
+        <svg><use href="#down"/></svg>
+      </span>
+    </label>
+
+    <div class="column">
+      <span>User</span>
+      <span>Income</span>
+    </div>
+
+    <div id="rows" role="list"></div>
+    <p id="empty" hidden>No matching users</p>
+  </section>
+
+</main>
+
+<footer class="wrap" id="footer">
+  <a href="#program" aria-label="Rainbet home">
+    <svg class="brand" viewBox="0 0 137 50">
+      <use href="#logo"/>
+    </svg>
+  </a>
+
+  <p class="about">
+    Rainbet, recognized among the best<br>
+    crypto casino options, is a brand name of<br>
+    Rain Group Ltd. Company Address:<br>
+    Hamchako, Mustamudu, Antonomous<br>
+    Island of Anjouan Union of Comoros
+  </p>
+
+  <a class="contact" href="mailto:support@rainbet.com">
+    <svg><use href="#mail"/></svg>
+    support@rainbet.com
+  </a>
+
+  <a class="contact" href="mailto:marketing@rainbet.com">
+    <svg><use href="#hands"/></svg>
+    marketing@rainbet.com
+  </a>
+
+  <div class="socials" aria-hidden="true">
+    <span>
+      <svg viewBox="0 0 24 24">
+        <path d="M2 3h5l15 18h-5zM21 3l-7 8m-4 3-7 7"/>
+      </svg>
+    </span>
+    <span>
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4.3"/>
+        <circle cx="17.2" cy="6.8" r=".6"/>
+      </svg>
+    </span>
+    <span>
+      <svg viewBox="0 0 24 24">
+        <path d="m2 11 20-8-4 18-7-6 6-7-9 6Z" fill="currentColor"/>
+      </svg>
+    </span>
+  </div>
+
+  <details>
+    <summary>
+      LEGAL
+      <svg><use href="#down"/></svg>
+    </summary>
+    <a href="#responsible">Responsible Gambling</a>
+    <a href="#fair">Provably Fair</a>
+    <a href="#licensed">Licensed</a>
+  </details>
+
+  <div class="payments" aria-label="Payment methods">
+    <span class="coin interac">Interac</span>
+    <span class="coin btc">₿</span>
+
+    <span class="coin eth">
+      <svg viewBox="0 0 40 40">
+        <path fill="#fff" d="M20 0 7 22 20 29Z"/>
+        <path fill="#aeb9fb" d="M20 0 33 22 20 29Z"/>
+        <path fill="#dce2ff" d="M7 24 20 40 20 31Z"/>
+        <path fill="#a9b5ff" d="M33 24 20 40 20 31Z"/>
+        <path fill="#8c9cf1" d="M7 22 20 16 33 22 20 29Z" opacity=".6"/>
+      </svg>
+    </span>
+
+    <span class="coin trx">
+      <svg viewBox="0 0 40 40">
+        <path d="M5 4 34 11 17 37 5 4 23 17 34 11M17 37 23 17 28 9"
+          fill="none" stroke="white" stroke-width="1.5"/>
+      </svg>
+    </span>
+
+    <span class="coin ltc">Ł</span>
+
+    <span class="coin sol">
+      <svg viewBox="0 0 40 40">
+        <defs>
+          <linearGradient id="solana" x1="0" x2="1" y1="1" y2="0">
+            <stop stop-color="#ad38fc"/>
+            <stop offset="1" stop-color="#29edba"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#solana)" d="M8 7H36L31 13H3ZM3 17H31L36 23H8ZM8 27H36L31 33H3Z"/>
+      </svg>
+    </span>
+
+    <span class="coin ton">
+      <svg viewBox="0 0 40 40">
+        <path d="M6 8H34L20 34ZM20 8V34" fill="none" stroke="white" stroke-width="3.5"/>
+      </svg>
+    </span>
+
+    <span class="coin link">
+      <svg viewBox="0 0 40 40">
+        <path d="M20 3 35 11V29L20 37 5 29V11Z" fill="none" stroke="white" stroke-width="7"/>
+      </svg>
+    </span>
+
+    <span class="coin xrp">
+      <svg viewBox="0 0 40 40">
+        <path d="M3 6 14 17Q20 22 26 17L37 6M3 34 14 23Q20 18 26 23L37 34"
+          fill="none" stroke="white" stroke-width="3.5"/>
+      </svg>
+    </span>
+
+    <span class="coin ada">
+      <svg id="cardano" viewBox="0 0 40 40"></svg>
+    </span>
+
+    <span class="coin bnb">
+      <svg viewBox="0 0 40 40">
+        <path fill="white" d="M20 1 31 12 26 17 20 11 14 17 9 12ZM20 39 31 28 26 23 20 29 14 23 9 28ZM1 20 7 14 13 20 7 26ZM27 20 33 14 39 20 33 26ZM14 20 20 14 26 20 20 26Z"/>
+      </svg>
+    </span>
+
+    <span class="more">&amp; more...</span>
+  </div>
+
+  <div class="badge" id="responsible">
+    <svg><use href="#age"/></svg>
+    Responsible Gambling
+  </div>
+
+  <div class="badge" id="fair">
+    <svg><use href="#shield"/></svg>
+    Provably Fair
+  </div>
+
+  <div class="badge" id="licensed">
+    <span class="license-mark">
+      <b>✓</b>
+      VALID
+    </span>
+    Licensed
+  </div>
+
+  <div class="badge">
+    <span class="gamecheck">
+      <i>✓</i>
+      <strong>GAME</strong>CHECK
+    </span>
+  </div>
+
+  <p class="copyright">
+    Copyright © 2026 Rainbet.com. All Rights<br>
+    Reserved.
+  </p>
+</footer>
+
+<div class="dock">
+  <div class="wrap">
+    <button class="chat" aria-label="Support" data-panel="Chat">
+      <svg><use href="#headset"/></svg>
+    </button>
+
+    <nav class="nav" aria-label="Site">
+      <button data-panel="Menu">
+        <svg><use href="#menu"/></svg>
+        Menu
+      </button>
+
+      <button data-panel="Casino">
+        <svg><use href="#casino"/></svg>
+        Casino
+      </button>
+
+      <button data-panel="Sports">
+        <svg><use href="#sports"/></svg>
+        Sports
+      </button>
+
+      <button data-panel="Chat">
+        <svg><use href="#messages"/></svg>
+        Chat
+      </button>
+
+      <button id="find">
+        <svg><use href="#search"/></svg>
+        Search
+      </button>
+
+      <button data-panel="Account" aria-label="Account">
+        <svg><use href="#account"/></svg>
+      </button>
+    </nav>
+
+    <div class="toolbar" role="toolbar" aria-label="Page controls">
+      <button class="glass" id="back" aria-label="Back">
+        <svg viewBox="0 0 24 24">
+          <path d="m15 4-8 8 8 8"/>
+        </svg>
+      </button>
+
+      <div class="glass address">
+        <button data-panel="Menu" aria-label="Page menu">
+          <svg><use href="#menu"/></svg>
+        </button>
+
+        <span id="location" dir="ltr"></span>
+
+        <button id="refresh" aria-label="Refresh">
+          <svg viewBox="0 0 24 24">
+            <path d="M20 13a8 8 0 1 1-8-8h4m-3-3 4 3-4 4"/>
+          </svg>
+        </button>
+      </div>
+
+      <button class="glass" data-panel="Tabs" aria-label="Tabs">
+        <svg viewBox="0 0 24 24">
+          <rect x="8" y="7" width="14" height="15" rx="3"/>
+          <path d="M7 17H5Q2 17 2 14V5Q2 2 5 2H14Q17 2 17 5V6"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="home"></div>
+</div>
+
+<dialog id="panel" aria-labelledby="title">
+  <button class="close" aria-label="Close">×</button>
+  <h2 id="title"></h2>
+  <div id="content"></div>
+</dialog>
+
+<div id="toast" role="status" hidden></div>
+
+<script>
+"use strict";
+
+const byId = id => document.getElementById(id);
+
+const amount = new Intl.NumberFormat("en-US", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
+});
+
+const dollars = number => "$" + amount.format(number);
+
+const code = byId("code");
+const url = byId("url");
+const query = byId("query");
+const order = byId("order");
+const panel = byId("panel");
+const content = byId("content");
+const toast = byId("toast");
+
+let timer;
+
+function notify(message) {
+  clearTimeout(timer);
+  toast.textContent = message;
+  toast.hidden = false;
+
+  timer = setTimeout(() => {
+    toast.hidden = true;
+  }, 1850);
+}
+
+function renderRows() {
+  const search = query.value.trim().toLowerCase();
+
+  const rows = CONFIG.referrals.filter(user =>
+    user.username.toLowerCase().includes(search)
+  );
+
+  if (order.value === "Income") {
+    rows.sort((a, b) => b.amount - a.amount);
+  }
+
+  if (order.value === "User") {
+    rows.sort((a, b) => a.username.localeCompare(b.username));
+  }
+
+  byId("rows").replaceChildren(
+    ...rows.map(user => {
+      const row = document.createElement("div");
+      row.className = "row";
+      row.setAttribute("role", "listitem");
+
+      const name = document.createElement("span");
+      const income = document.createElement("output");
+
+      name.textContent = user.username;
+      income.textContent = dollars(user.amount);
+
+      row.append(name, income);
+
+      return row;
+    })
+  );
+
+  byId("empty").hidden = rows.length > 0;
+}
+
+function render() {
+  byId("balance").textContent = dollars(CONFIG.balance);
+
+  document.querySelector(".header").classList.toggle(
+    "long",
+    dollars(CONFIG.balance).length > 6
+  );
+
+  byId("totalReferrals").textContent =
+    CONFIG.totalReferrals.toLocaleString("en-US");
+
+  for (const key of [
+    "totalWagered",
+    "totalEarnings",
+    "pendingIncome"
+  ]) {
+    byId(key).textContent = amount.format(CONFIG[key]);
+  }
+
+  document.querySelector(".pending").classList.toggle(
+    "tight",
+    amount.format(CONFIG.pendingIncome).length > 7
+  );
+
+  byId("claim").disabled = CONFIG.pendingIncome <= 0;
+
+  code.value = CONFIG.promoCode;
+  url.value = CONFIG.refURL;
+
+  renderRows();
+}
+
+byId("promo").onsubmit = event => {
+  event.preventDefault();
+
+  if (!code.value.trim()) {
+    code.focus();
+    return;
+  }
+
+  CONFIG.promoCode = code.value.trim();
+
+  code.blur();
+  render();
+  notify("Code set");
+};
+
+url.onclick = () => url.select();
+
+byId("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(CONFIG.refURL);
+  } catch {
+    url.focus();
+    url.select();
+    url.setSelectionRange(0, url.value.length);
+
+    let copied = false;
+
+    try {
+      copied = document.execCommand("copy");
+    } catch {}
+
+    if (!copied) {
+      notify("Select Copy to copy the link");
+      return;
+    }
+
+    url.blur();
+  }
+
+  notify("Link copied");
+};
+
+byId("claim").onclick = () => {
+  if (CONFIG.pendingIncome <= 0) return;
+
+  CONFIG.balance = Math.round(
+    (CONFIG.balance + CONFIG.pendingIncome) * 100
+  ) / 100;
+
+  CONFIG.pendingIncome = 0;
+
+  render();
+};
+
+query.oninput = renderRows;
+order.onchange = renderRows;
+
+byId("find").onclick = () => {
+  query.focus({ preventScroll: true });
+
+  byId("referrals").scrollIntoView({
+    block: "start",
+    behavior: "smooth"
+  });
+};
+
+byId("location").textContent =
+  location.host ||
+  decodeURIComponent(location.pathname.split("/").pop()) ||
+  "Local file";
+
+byId("back").onclick = () => {
+  if (location.hash && history.length > 1) {
+    history.back();
+  } else {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+};
+
+byId("refresh").onclick = () => location.reload();
+
+function openPanel(title) {
+  byId("title").textContent = title;
+  content.replaceChildren();
+
+  function add(text, href) {
+    const item = document.createElement(href ? "a" : "p");
+    item.textContent = text;
+
+    if (href) {
+      item.href = href;
+      item.onclick = () => panel.close();
+    }
+
+    content.append(item);
+  }
+
+  switch (title) {
+    case "Menu":
+      add("Affiliate Program", "#program");
+      add("Earnings", "#totals");
+      add("Top Referrals", "#referrals");
+      add("Contact", "#footer");
+      break;
+
+    case "Tabs":
+      add(document.title, "#program");
+      break;
+
+    case "Notifications":
+      add("No new notifications");
+      break;
+
+    case "Chat":
+      add("support@rainbet.com", "mailto:support@rainbet.com");
+      add("marketing@rainbet.com", "mailto:marketing@rainbet.com");
+      break;
+
+    case "Rewards":
+      add(
+        "Pending Income  " + dollars(CONFIG.pendingIncome),
+        "#totals"
+      );
+      document.querySelector(".dot").hidden = true;
+      break;
+
+    case "Casino":
+    case "Sports":
+      add("Available on rainbet.com");
+      break;
+
+    default:
+      add("Balance  " + dollars(CONFIG.balance));
+      add(
+        "Total Earnings  " + dollars(CONFIG.totalEarnings),
+        "#totals"
+      );
+      add("Promo code  " + CONFIG.promoCode, "#program");
+  }
+
+  panel.showModal();
+}
+
+document.querySelectorAll("[data-panel]").forEach(button => {
+  button.onclick = () => openPanel(button.dataset.panel);
+});
+
+document.querySelector(".close").onclick = () => panel.close();
+
+panel.onclick = event => {
+  if (event.target === panel) panel.close();
+};
+
+function drawCardano() {
+  const icon = byId("cardano");
+
+  for (const [radius, count, size] of [
+    [0, 1, 2.3],
+    [6, 6, 1.9],
+    [12, 12, 1.25],
+    [17, 18, .85]
+  ]) {
+    for (let index = 0; index < count; index++) {
+      const angle = index / count * Math.PI * 2;
+      const circle = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "circle"
+      );
+
+      circle.setAttribute("cx", 20 + Math.cos(angle) * radius);
+      circle.setAttribute("cy", 20 + Math.sin(angle) * radius);
+      circle.setAttribute("r", size);
+      circle.setAttribute("fill", "#fff");
+
+      icon.append(circle);
+    }
+  }
+}
+
+drawCardano();
+render();
+</script>
+
 </body>
 </html>
