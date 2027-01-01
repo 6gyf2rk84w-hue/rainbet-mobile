@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070d18">
+<title>Rainbet — Affiliate Program</title>
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#070d18;
+    --card:#101b2d;
+    --row:#111c2e;
+    --line:rgba(255,255,255,.075);
+    --text:#f3f7fb;
+    --muted:#93a4b9;
+    --muted-2:#6f8198;
+    --green:#00e27a;
+    --green-hi:#27f593;
+    --green-deep:#00c268;
+    --green-ink:#031a0e;
+    --status-h:47px;
+    --topbar-h:52px;
+    --safari-h:86px;
+    --app-max:480px;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{
+    background:#03070d;
+    scrollbar-width:none;
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
+  }
+  html::-webkit-scrollbar{display:none}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:#03070d;
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:14px;
+    line-height:1.4;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  button,input,select{font:inherit}
+  button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid rgba(0,226,122,.7);outline-offset:2px}
+  svg{display:block}
+
+  /* App column — the iPhone-width page */
+  .app{
+    position:relative;
+    width:100%;
+    max-width:var(--app-max);
+    min-height:100vh;
+    min-height:100dvh;
+    margin:0 auto;
+    overflow-x:clip;
+    background:
+      radial-gradient(120% 380px at 88% -10px,rgba(0,226,122,.13),transparent 62%),
+      radial-gradient(100% 320px at 0 120px,rgba(37,99,235,.10),transparent 64%),
+      linear-gradient(180deg,#0a1322 0%,#080f1b 46%,#070d17 100%);
+  }
+
+  /* Top Safari status bar + Rainbet header (pinned) */
+  .top-chrome{
+    position:fixed;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:100%;
+    max-width:var(--app-max);
+    z-index:60;
+    background:linear-gradient(180deg,rgba(7,13,24,.985) 0%,rgba(7,13,24,.955) 72%,rgba(7,13,24,.82) 100%);
+    -webkit-backdrop-filter:blur(20px) saturate(150%);
+    backdrop-filter:blur(20px) saturate(150%);
+    border-bottom:1px solid rgba(255,255,255,.045);
+  }
+  .status-bar{
+    height:var(--status-h);
+    padding:8px 24px 0 30px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:#fff;
+    pointer-events:none;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .status-left{display:flex;align-items:center;gap:6px;min-width:84px}
+  .status-time{font-size:16px;font-weight:650;letter-spacing:-.15px;font-variant-numeric:tabular-nums}
+  .rec-dot{
+    width:9px;height:9px;border-radius:50%;
+    background:#ff3b30;
+    box-shadow:0 0 0 2px rgba(255,59,48,.18),0 0 8px rgba(255,59,48,.65);
+  }
+  .status-right{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:84px}
+  .status-right .sig{width:18px;height:14px}
+  .status-right .wifi{width:17px;height:14px}
+  .status-right .batt{width:26px;height:14px}
+
+  .top-bar{
+    position:relative;
+    height:var(--topbar-h);
+    padding:0 14px 6px 16px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .brand{
+    margin-right:auto;
+    display:inline-flex;
+    align-items:center;
+    padding:2px 2px 4px 0;
+    color:#fbfdff;
+    transform:rotate(-4deg);
+    transform-origin:left center;
+    line-height:1;
+    text-shadow:0 2px 12px rgba(0,0,0,.35),0 0 18px rgba(0,226,122,.10);
+  }
+  .brand-word{
+    font-family:"Brush Script MT","Segoe Script","Snell Roundhand","Apple Chancery",cursive;
+    font-size:32px;
+    font-weight:700;
+    font-style:italic;
+    letter-spacing:-.5px;
+    white-space:nowrap;
+  }
+  .balance-chip{
+    flex:0 0 auto;
+    height:36px;
+    padding:0 8px 0 10px;
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,.10);
+    background:linear-gradient(180deg,#172439 0%,#101a2b 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 8px rgba(0,0,0,.22);
+    color:#fff;
+    font-size:12.5px;
+    font-weight:750;
+    letter-spacing:-.1px;
+    white-space:nowrap;
+  }
+  .balance-chip svg{width:12px;height:12px;color:#93a5bb}
+  .balance-chip:active{filter:brightness(1.12)}
+  .wallet-btn{
+    flex:0 0 38px;
+    width:38px;height:36px;
+    display:grid;place-items:center;
+    border:0;border-radius:12px;
+    color:var(--green-ink);
+    background:linear-gradient(180deg,#27f593 0%,#00d876 62%,#00c66a 100%);
+    box-shadow:0 4px 14px rgba(0,226,122,.28),inset 0 1px 0 rgba(255,255,255,.42);
+  }
+  .wallet-btn svg{width:19px;height:19px}
+  .wallet-btn:active{transform:scale(.95)}
+  .icon-btn{
+    position:relative;
+    flex:0 0 34px;
+    width:34px;height:36px;
+    padding:0;
+    display:grid;place-items:center;
+    border:0;border-radius:11px;
+    background:transparent;
+    color:#e9f0f8;
+  }
+  .icon-btn svg{width:22px;height:22px}
+  .icon-btn:active{background:rgba(255,255,255,.08)}
+  .gift-badge{
+    position:absolute;
+    top:1px;right:0;
+    min-width:15px;height:15px;
+    padding:0 3.5px;
+    display:grid;place-items:center;
+    border-radius:999px;
+    border:2px solid #0a1322;
+    background:linear-gradient(180deg,#ff6067,#e5323d);
+    color:#fff;
+    font-size:8.5px;
+    font-weight:800;
+    line-height:1;
+    box-shadow:0 2px 5px rgba(0,0,0,.35);
+  }
+
+  /* Scrollable page content */
+  .content{
+    padding:calc(var(--status-h) + var(--topbar-h) + 10px) 16px calc(var(--safari-h) + 96px);
+  }
+
+  /* Affiliate Program card */
+  .affiliate-card{
+    position:relative;
+    overflow:hidden;
+    padding:17px 16px 16px;
+    border-radius:22px;
+    border:1px solid rgba(0,226,122,.19);
+    background:linear-gradient(155deg,rgba(22,37,59,.97) 0%,rgba(14,26,45,.98) 52%,rgba(10,19,34,.99) 100%);
+    box-shadow:0 18px 40px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.07),0 0 0 1px rgba(0,0,0,.14);
+  }
+  .affiliate-card::before{
+    content:"";
+    position:absolute;
+    top:-105px;right:-78px;
+    width:200px;height:200px;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(0,226,122,.21) 0%,rgba(0,226,122,0) 68%);
+    pointer-events:none;
+  }
+  .affiliate-head{position:relative;display:flex;align-items:flex-start;gap:12px}
+  .link-icon{
+    flex:0 0 46px;
+    width:46px;height:46px;
+    display:grid;place-items:center;
+    border-radius:14px;
+    color:var(--green);
+    background:linear-gradient(180deg,rgba(0,226,122,.18),rgba(0,226,122,.07));
+    border:1px solid rgba(0,226,122,.25);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 6px 16px rgba(0,226,122,.10);
+  }
+  .link-icon svg{width:23px;height:23px}
+  .affiliate-head h1{
+    margin:0 0 3px;
+    color:#f8fbfe;
+    font-size:20px;
+    line-height:1.2;
+    font-weight:800;
+    letter-spacing:-.35px;
+  }
+  .affiliate-head p{
+    margin:0;
+    max-width:255px;
+    color:#98a9bd;
+    font-size:13px;
+    font-weight:450;
+    line-height:1.45;
+  }
+  .invite-fields{position:relative;display:grid;gap:9px;margin-top:16px}
+  .field-row{display:flex;align-items:stretch;gap:9px}
+  .field-box{
+    flex:1 1 auto;
+    min-width:0;
+    height:46px;
+    padding:0 12px;
+    display:flex;
+    align-items:center;
+    border-radius:13px;
+    border:1px solid rgba(255,255,255,.085);
+    background:rgba(5,12,23,.72);
+    box-shadow:inset 0 1px 3px rgba(0,0,0,.38),0 1px 0 rgba(255,255,255,.03);
+    color:#f0f6fb;
+    font-size:13.5px;
+    font-weight:650;
+    letter-spacing:.05px;
+    white-space:nowrap;
+    overflow:hidden;
+  }
+  .field-box .field-text{overflow:hidden;text-overflow:ellipsis}
+  .url-box{font-size:clamp(10px,2.95vw,12.5px);font-weight:550;letter-spacing:-.05px;color:#c9d6e5}
+  .pill-btn{
+    flex:0 0 auto;
+    height:46px;
+    padding:0 15px;
+    border:0;
+    border-radius:13px;
+    background:linear-gradient(180deg,#27f593 0%,#00dc78 55%,#00c96b 100%);
+    color:#02160c;
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:-.1px;
+    white-space:nowrap;
+    box-shadow:0 7px 16px rgba(0,226,122,.21),inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1px rgba(0,255,140,.10);
+    transition:transform .12s ease,filter .15s ease;
+  }
+  .pill-btn:active{transform:scale(.96);filter:brightness(.96)}
+  .copy-btn{min-width:66px;padding:0 14px}
+  .stats-grid{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}
+  .stat{
+    min-width:0;
+    min-height:82px;
+    padding:12px 12px 11px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:5px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,.065);
+    background:linear-gradient(180deg,rgba(255,255,255,.05) 0%,rgba(255,255,255,.022) 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+  }
+  .stat-label{
+    color:#8b9cb2;
+    font-size:11.5px;
+    font-weight:600;
+    line-height:1.2;
+    letter-spacing:.1px;
+    white-space:nowrap;
+  }
+  .stat-value{
+    color:#f6fafe;
+    font-size:clamp(17px,5vw,20px);
+    font-weight:800;
+    line-height:1.15;
+    letter-spacing:-.45px;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  .claim-btn{
+    margin-top:2px;
+    height:28px;
+    padding:0 14px;
+    border:0;
+    border-radius:9px;
+    background:linear-gradient(180deg,#27f593 0%,#00d574 100%);
+    color:#02160c;
+    font-size:11.5px;
+    font-weight:800;
+    letter-spacing:.05px;
+    box-shadow:0 4px 11px rgba(0,226,122,.22),inset 0 1px 0 rgba(255,255,255,.4);
+    transition:transform .12s ease,filter .15s ease;
+  }
+  .claim-btn:active{transform:scale(.95);filter:brightness(.96)}
+
+  /* Section headings + referral rows */
+  .section{margin-top:22px}
+  .section-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin:0 2px 10px;
+  }
+  .section-title{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:0;
+    color:#f4f8fc;
+    font-size:16px;
+    font-weight:800;
+    line-height:1.25;
+    letter-spacing:-.2px;
+  }
+  .section-title::before{
+    content:"";
+    flex:0 0 3px;
+    width:3px;height:15px;
+    border-radius:4px;
+    background:linear-gradient(180deg,#27f593,#00c96b);
+    box-shadow:0 0 10px rgba(0,226,122,.45);
+  }
+  .row-list{display:flex;flex-direction:column;gap:8px}
+  .list-row{
+    min-height:50px;
+    padding:0 16px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,.06);
+    background:linear-gradient(180deg,#142034 0%,#0f1a2b 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 4px 12px rgba(0,0,0,.12);
+  }
+  .user-name{
+    min-width:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    color:#eaf1f8;
+    font-size:13.5px;
+    font-weight:650;
+    letter-spacing:.05px;
+  }
+  .earning{
+    flex:0 0 auto;
+    color:var(--green);
+    font-size:13.5px;
+    font-weight:750;
+    letter-spacing:.05px;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+    text-shadow:0 0 12px rgba(0,226,122,.18);
+  }
+
+  /* Your Referrals card */
+  .referrals-card{
+    margin-top:24px;
+    padding:16px 14px 14px;
+    border-radius:22px;
+    border:1px solid rgba(255,255,255,.07);
+    background:linear-gradient(180deg,rgba(18,30,50,.96) 0%,rgba(11,21,37,.985) 100%);
+    box-shadow:0 16px 36px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.055);
+  }
+  .referrals-card .section-head{margin:0 2px 12px}
+  .referral-tools{display:flex;align-items:center;gap:8px;margin-bottom:11px}
+  .search-box{position:relative;flex:1 1 auto;min-width:0}
+  .search-box svg{
+    position:absolute;
+    left:11px;top:50%;
+    width:16px;height:16px;
+    transform:translateY(-50%);
+    color:#73869e;
+    pointer-events:none;
+  }
+  .search-box input{
+    width:100%;
+    height:42px;
+    padding:0 10px 0 33px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,.085);
+    background:rgba(5,12,23,.72);
+    box-shadow:inset 0 1px 3px rgba(0,0,0,.34);
+    color:#eef5fb;
+    font-size:12.5px;
+    font-weight:550;
+    outline:none;
+    -webkit-appearance:none;
+    appearance:none;
+  }
+  .search-box input::placeholder{color:#73859c;font-weight:500;opacity:1}
+  .search-box input:focus{border-color:rgba(0,226,122,.55);box-shadow:0 0 0 3px rgba(0,226,122,.10),inset 0 1px 3px rgba(0,0,0,.34)}
+  .sort-control{
+    position:relative;
+    flex:0 0 auto;
+    height:42px;
+    padding:0 9px 0 11px;
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,.085);
+    background:rgba(5,12,23,.72);
+    box-shadow:inset 0 1px 3px rgba(0,0,0,.34);
+    font-size:11.5px;
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .sort-prefix{color:#8194ab}
+  .sort-value{color:#f2f7fc;font-weight:700}
+  .sort-control > svg{width:12px;height:12px;margin-left:1px;color:#8fa2b8}
+  .sort-control select{
+    position:absolute;
+    inset:0;
+    width:100%;height:100%;
+    opacity:0;
+    cursor:pointer;
+    font-size:16px;
+  }
+  .sort-control:focus-within{border-color:rgba(0,226,122,.55);box-shadow:0 0 0 3px rgba(0,226,122,.10)}
+  .referral-list{display:flex;flex-direction:column;gap:7px}
+  .referral-row{
+    min-height:46px;
+    padding:0 14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,.055);
+    background:linear-gradient(180deg,#0d192b 0%,#0b1525 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
+  }
+  .referral-row .user-name{font-size:13px}
+  .referral-row .earning{font-size:13px}
+  .empty-state{
+    padding:18px 10px 14px;
+    text-align:center;
+    color:var(--muted);
+    font-size:12.5px;
+    font-weight:500;
+  }
+
+  /* Footer */
+  .footer{
+    margin-top:32px;
+    padding:6px 2px 8px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+  }
+  .footer-logo{
+    display:inline-block;
+    margin-bottom:12px;
+    color:#fbfdff;
+    font-family:"Brush Script MT","Segoe Script","Snell Roundhand","Apple Chancery",cursive;
+    font-size:44px;
+    font-weight:700;
+    font-style:italic;
+    line-height:1;
+    letter-spacing:-.5px;
+    transform:rotate(-4deg);
+    text-shadow:0 3px 16px rgba(0,0,0,.35),0 0 22px rgba(0,226,122,.10);
+  }
+  .footer-desc{
+    margin:0 0 13px;
+    max-width:342px;
+    color:#8799ae;
+    font-size:11.5px;
+    font-weight:450;
+    line-height:1.68;
+  }
+  .footer-emails{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:5px 16px;
+    margin-bottom:18px;
+    font-size:12px;
+    font-weight:650;
+  }
+  .footer-emails a{
+    color:#84efba;
+    padding-bottom:1px;
+    border-bottom:1px solid rgba(0,226,122,.38);
+    transition:color .15s ease,border-color .15s ease;
+  }
+  .footer-emails a:hover{color:#c1ffde;border-color:rgba(0,226,122,.85)}
+  .payments{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    max-width:344px;
+    margin-bottom:18px;
+  }
+  .coin{
+    position:relative;
+    flex:0 0 32px;
+    width:32px;height:32px;
+    display:grid;place-items:center;
+    border-radius:50%;
+    overflow:hidden;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 4px 10px rgba(0,0,0,.28);
+  }
+  .coin svg{width:20px;height:20px}
+  .coin.interac{
+    border-radius:10px;
+    background:linear-gradient(145deg,#ffdf62 0%,#f8b22c 100%);
+    color:#d21f2b;
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:6.7px;
+    font-weight:900;
+    letter-spacing:-.25px;
+    text-transform:lowercase;
+  }
+  .coin.btc{background:#f7931a}
+  .coin.eth{background:#627eea}
+  .coin.trx{background:#ef0027}
+  .coin.ltc{background:#345d9d}
+  .coin.sol{background:linear-gradient(145deg,#18223c 0%,#0d1324 100%)}
+  .coin.usdc{background:#2775ca}
+  .more-crypto{
+    margin-left:3px;
+    color:#91a2b8;
+    font-size:11.5px;
+    font-weight:600;
+    white-space:nowrap;
+  }
+  .trust-badges{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:8px;
+    max-width:342px;
+    margin-bottom:17px;
+  }
+  .trust-badge{
+    height:32px;
+    padding:0 10px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,.085);
+    background:rgba(255,255,255,.035);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.025);
+    color:#cbd6e4;
+    font-size:10.5px;
+    font-weight:650;
+    letter-spacing:.05px;
+    white-space:nowrap;
+  }
+  .trust-badge svg{flex:0 0 auto;width:15px;height:15px}
+  .badge-18 .age{
+    flex:0 0 auto;
+    width:18px;height:18px;
+    display:grid;place-items:center;
+    border-radius:50%;
+    border:1.5px solid #ffb547;
+    color:#ffc463;
+    font-size:7px;
+    font-weight:800;
+    letter-spacing:-.2px;
+    line-height:1;
+  }
+  .badge-shield svg{color:#4bdc9b}
+  .badge-licensed svg{color:var(--green)}
+  .trust-badge.gamecheck{
+    padding:0 11px;
+    border-color:rgba(0,226,122,.30);
+    background:rgba(0,226,122,.075);
+    color:#eaf3fb;
+    font-size:10px;
+    font-weight:850;
+    letter-spacing:.55px;
+  }
+  .gc-mark{
+    flex:0 0 auto;
+    width:14px;height:14px;
+    display:grid;place-items:center;
+    border-radius:50%;
+    background:linear-gradient(180deg,#27f593,#00cf70);
+    color:#03170c;
+  }
+  .gc-mark svg{width:9px;height:9px}
+  .copyright{
+    margin:0;
+    color:#64778e;
+    font-size:10.5px;
+    font-weight:500;
+    line-height:1.5;
+    letter-spacing:.1px;
+  }
+
+  /* Floating support chat */
+  .chat-bubble{
+    position:fixed;
+    right:max(16px,calc((100vw - var(--app-max)) / 2 + 16px));
+    bottom:calc(var(--safari-h) + 16px);
+    z-index:80;
+    width:58px;height:58px;
+    padding:0;
+    display:grid;place-items:center;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.30);
+    background:radial-gradient(circle at 32% 24%,#5db9ff 0%,#2b8cff 36%,#0f6df3 72%,#0752d4 100%);
+    color:#fff;
+    box-shadow:0 12px 28px rgba(7,89,230,.46),0 3px 8px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.42);
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .chat-bubble::after{
+    content:"";
+    position:absolute;
+    inset:-4px;
+    border-radius:50%;
+    border:1px solid rgba(82,167,255,.26);
+    pointer-events:none;
+  }
+  .chat-bubble svg{width:27px;height:27px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.22))}
+  .chat-bubble:active{transform:scale(.94)}
+  .chat-bubble .icon-close{display:none;width:23px;height:23px}
+  .chat-bubble.is-open .icon-chat{display:none}
+  .chat-bubble.is-open .icon-close{display:block}
+  .chat-panel{
+    position:fixed;
+    right:max(16px,calc((100vw - var(--app-max)) / 2 + 16px));
+    bottom:calc(var(--safari-h) + 86px);
+    z-index:79;
+    width:min(262px,calc(100vw - 32px));
+    padding:14px;
+    border-radius:18px;
+    border:1px solid rgba(255,255,255,.12);
+    background:linear-gradient(180deg,#182840 0%,#0f1c31 100%);
+    box-shadow:0 20px 44px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.08);
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transform:translateY(8px) scale(.97);
+    transform-origin:bottom right;
+    transition:opacity .18s ease,transform .18s ease,visibility .18s;
+  }
+  .chat-panel.is-open{opacity:1;visibility:visible;pointer-events:auto;transform:none}
+  .chat-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+  .chat-avatar{
+    flex:0 0 32px;width:32px;height:32px;
+    display:grid;place-items:center;
+    border-radius:50%;
+    background:linear-gradient(180deg,#2b8cff,#0b63e8);
+    color:#fff;font-size:14px;font-weight:800;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .chat-head strong{display:block;font-size:12.5px;font-weight:750;color:#f4f8fc;line-height:1.25}
+  .chat-head span{display:block;font-size:10px;color:#8ba0b8;margin-top:1px}
+  .chat-panel p{margin:0 0 11px;font-size:12px;line-height:1.5;color:#c8d5e4}
+  .chat-start{
+    width:100%;height:34px;
+    border:0;border-radius:10px;
+    background:linear-gradient(180deg,#2f93ff,#0f6ff2);
+    color:#fff;font-size:11.5px;font-weight:750;
+    box-shadow:0 5px 12px rgba(11,100,235,.3),inset 0 1px 0 rgba(255,255,255,.3);
+  }
+
+  /* Safari bottom bubble bar */
+  .safari-bar{
+    position:fixed;
+    left:50%;bottom:0;
+    transform:translateX(-50%);
+    z-index:90;
+    width:100%;
+    max-width:var(--app-max);
+    height:var(--safari-h);
+    padding:9px 12px 0;
+    background:linear-gradient(180deg,rgba(9,14,24,.66) 0%,rgba(8,13,22,.86) 46%,rgba(6,10,18,.97) 100%);
+    -webkit-backdrop-filter:blur(28px) saturate(160%);
+    backdrop-filter:blur(28px) saturate(160%);
+    border-top:1px solid rgba(255,255,255,.075);
+    box-shadow:0 -14px 32px rgba(0,0,0,.26);
+  }
+  .safari-controls{height:48px;display:flex;align-items:center;gap:7px}
+  .safari-icon-btn{
+    flex:0 0 32px;
+    width:32px;height:44px;
+    padding:0;
+    display:grid;place-items:center;
+    border:0;border-radius:12px;
+    background:transparent;
+    color:#f5f7fb;
+    transition:background .15s ease,transform .12s ease;
+  }
+  .safari-icon-btn:active{background:rgba(255,255,255,.09);transform:scale(.94)}
+  .safari-back svg{width:22px;height:22px}
+  .safari-tabs svg{width:25px;height:25px}
+  .safari-pill{
+    flex:1 1 auto;
+    min-width:0;
+    height:46px;
+    display:flex;
+    align-items:center;
+    border-radius:23px;
+    border:1px solid rgba(255,255,255,.13);
+    background:linear-gradient(180deg,rgba(70,79,96,.78) 0%,rgba(46,54,69,.80) 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.13),inset 0 -1px 0 rgba(0,0,0,.20),0 6px 16px rgba(0,0,0,.30);
+    -webkit-backdrop-filter:blur(18px) saturate(150%);
+    backdrop-filter:blur(18px) saturate(150%);
+    overflow:hidden;
+  }
+  .safari-pill-btn{
+    flex:0 0 38px;
+    width:38px;height:44px;
+    padding:0;
+    display:grid;place-items:center;
+    border:0;
+    background:transparent;
+    color:#eef2f7;
+    transition:background .15s ease;
+  }
+  .safari-pill-btn:active{background:rgba(255,255,255,.08)}
+  .safari-pill-btn svg{width:19px;height:19px}
+  .safari-address{
+    flex:1 1 auto;
+    min-width:0;
+    padding:0 2px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    text-align:center;
+    color:#f7f9fc;
+    font-size:15.5px;
+    font-weight:600;
+    letter-spacing:.05px;
+    text-shadow:0 1px 1px rgba(0,0,0,.25);
+  }
+  .home-indicator{
+    width:134px;height:5px;
+    margin:15px auto 0;
+    border-radius:999px;
+    background:rgba(255,255,255,.92);
+  }
+
+  /* Toast */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:calc(var(--safari-h) + 84px);
+    z-index:100;
+    max-width:min(320px,calc(100vw - 34px));
+    padding:10px 14px;
+    border-radius:12px;
+    border:1px solid rgba(0,226,122,.26);
+    background:rgba(17,29,47,.97);
+    color:#eff8f3;
+    box-shadow:0 12px 28px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.06);
+    font-size:12px;
+    font-weight:600;
+    line-height:1.4;
+    text-align:center;
+    opacity:0;
+    pointer-events:none;
+    transform:translate(-50%,8px);
+    transition:opacity .2s ease,transform .2s ease;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:359px){
+    .top-bar{padding-left:12px;padding-right:10px;gap:4px}
+    .brand-word{font-size:27px}
+    .balance-chip{padding:0 7px;font-size:12px}
+    .wallet-btn{flex-basis:36px;width:36px}
+    .icon-btn{flex-basis:32px;width:32px}
+    .content{padding-left:12px;padding-right:12px}
+    .affiliate-card{padding:15px 13px 14px}
+    .referral-tools{flex-wrap:wrap}
+    .search-box{flex-basis:100%}
+    .sort-control{flex:1 1 100%;justify-content:space-between}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Safari status bar + Rainbet header -->
+  <div class="top-chrome">
+    <div class="status-bar" aria-hidden="true">
+      <div class="status-left">
+        <span class="status-time">1:46</span>
+        <span class="rec-dot"></span>
+      </div>
+      <div class="status-right">
+        <svg class="sig" viewBox="0 0 18 14" fill="currentColor" aria-hidden="true">
+          <rect x="0" y="9" width="3" height="5" rx="1"/>
+          <rect x="4.8" y="6.4" width="3" height="7.6" rx="1"/>
+          <rect x="9.6" y="3.8" width="3" height="10.2" rx="1"/>
+          <rect x="14.4" y="1" width="3" height="13" rx="1" opacity=".35"/>
+        </svg>
+        <svg class="wifi" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+          <path d="M2.2 5.7a11.5 11.5 0 0 1 15.6 0"/>
+          <path d="M5.4 9a7 7 0 0 1 9.2 0"/>
+          <path d="M8.6 12.2a2.5 2.5 0 0 1 2.8 0"/>
+          <circle cx="10" cy="14.3" r="1.25" fill="currentColor" stroke="none"/>
+        </svg>
+        <svg class="batt" viewBox="0 0 28 14" fill="none" aria-hidden="true">
+          <rect x="2.2" y="1" width="21.5" height="12" rx="3.5" stroke="currentColor" stroke-opacity=".45" stroke-width="1.4"/>
+          <rect x="4.1" y="2.9" width="16.2" height="8.2" rx="1.9" fill="currentColor"/>
+          <path d="M25.4 4.7c.8.3 1.3 1.1 1.3 2.3s-.5 2-1.3 2.3V4.7Z" fill="currentColor" fill-opacity=".5"/>
+        </svg>
+      </div>
+    </div>
+
+    <header class="top-bar">
+      <a class="brand" href="#" aria-label="Rainbet home"><span class="brand-word">Rainbet</span></a>
+
+      <button class="balance-chip" type="button" aria-label="Balance $0.00, open balance menu" data-toast="Available balance: $0.00">
+        <span>$0.00</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+
+      <button class="wallet-btn" type="button" aria-label="Open wallet" data-toast="Wallet balance: $0.00">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H17a2 2 0 0 1 2 2v1.5"/>
+          <path d="M4 7.5v9A2.5 2.5 0 0 0 6.5 19H19a1 1 0 0 0 1-1v-2.2"/>
+          <path d="M20 9.5h-4.2a2.75 2.75 0 0 0 0 5.5H20a1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1Z"/>
+          <circle cx="15.9" cy="12.25" r=".9" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+
+      <button class="icon-btn" type="button" aria-label="Rewards, 1 new" data-toast="You have 1 reward ready to claim.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.5" y="8" width="17" height="4" rx="1.3"/>
+          <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>
+          <path d="M12 8v13"/>
+          <path d="M12 8C10.6 4.8 6.2 4.4 6.2 7c0 1.4 2 1 5.8 1Zm0 0c1.4-3.2 5.8-3.6 5.8-1 0 1.4-2 1-5.8 1Z"/>
+        </svg>
+        <span class="gift-badge" aria-hidden="true">1</span>
+      </button>
+
+      <button class="icon-btn" type="button" aria-label="Notifications" data-toast="You're all caught up — no new notifications.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 6.5-2.5 7.5h17c0-1-2.5-1.5-2.5-7.5Z"/>
+          <path d="M9.7 19.5a2.4 2.4 0 0 0 4.6 0"/>
+        </svg>
+      </button>
+    </header>
+  </div>
+
+  <main class="content">
+    <!-- Affiliate Program -->
+    <section class="affiliate-card" aria-labelledby="affiliateTitle">
+      <div class="affiliate-head">
+        <div class="link-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.2 13.8a4.6 4.6 0 0 0 6.5 0l3-3a4.6 4.6 0 0 0-6.5-6.5l-1.5 1.5"/>
+            <path d="M13.8 10.2a4.6 4.6 0 0 0-6.5 0l-3 3a4.6 4.6 0 0 0 6.5 6.5l1.5-1.5"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="affiliateTitle">Affiliate Program</h1>
+          <p>Share Rainbet with your friends and earn as they play</p>
+        </div>
+      </div>
+
+      <div class="invite-fields">
+        <div class="field-row">
+          <div class="field-box" aria-label="Referral code"><span class="field-text">geologyshi</span></div>
+          <button class="pill-btn" id="setCodeBtn" type="button" data-copy="geologyshi" data-default-label="Set Code" data-done-label="Copied!">Set Code</button>
+        </div>
+        <div class="field-row">
+          <div class="field-box url-box" aria-label="Referral link"><span class="field-text">https://rainbet.com/?r=geologyshi</span></div>
+          <button class="pill-btn copy-btn" id="copyBtn" type="button" data-copy="https://rainbet.com/?r=geologyshi" data-default-label="Copy" data-done-label="Copied!" data-success="Referral link copied">Copy</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat">
+          <span class="stat-label">Total Referrals</span>
+          <strong class="stat-value">8</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Total Wagered</span>
+          <strong class="stat-value">$13,134.22</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Total Earnings</span>
+          <strong class="stat-value">$34.19</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Pending Income</span>
+          <strong class="stat-value">$34.19</strong>
+          <button class="claim-btn" id="claimBtn" type="button">Claim</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Referrals -->
+    <section class="section" aria-labelledby="topReferralsTitle">
+      <div class="section-head">
+        <h2 class="section-title" id="topReferralsTitle">Top Referrals</h2>
+      </div>
+      <div class="row-list">
+        <div class="list-row">
+          <span class="user-name">hezzie362</span>
+          <span class="earning">$0.00</span>
+        </div>
+        <div class="list-row">
+          <span class="user-name">osamakenladen</span>
+          <span class="earning">$0.44</span>
+        </div>
+        <div class="list-row">
+          <span class="user-name">Bledatascl</span>
+          <span class="earning">$0.00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Your Referrals -->
+    <section class="referrals-card" aria-labelledby="yourReferralsTitle">
+      <div class="section-head">
+        <h2 class="section-title" id="yourReferralsTitle">Your Referrals</h2>
+      </div>
+
+      <div class="referral-tools">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.3"/>
+            <path d="m15.6 15.6 4.2 4.2"/>
+          </svg>
+          <input id="searchUsers" type="search" placeholder="Search Users" aria-label="Search users" autocomplete="off" spellcheck="false">
+        </div>
+
+        <div class="sort-control">
+          <span class="sort-prefix">Sort By:</span>
+          <span class="sort-value" id="sortValue">Date</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          <select id="sortSelect" aria-label="Sort referrals by">
+            <option value="date">Date</option>
+            <option value="earnings">Top Earnings</option>
+            <option value="name">Username</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="referral-list" id="referralList">
+        <div class="referral-row" data-name="kaimmm" data-order="1" data-amount="0">
+          <span class="user-name">kaimmm</span>
+          <span class="earning">$0.00</span>
+        </div>
+        <div class="referral-row" data-name="yungwet" data-order="2" data-amount="33.75">
+          <span class="user-name">yungwet</span>
+          <span class="earning">$33.75</span>
+        </div>
+        <div class="referral-row" data-name="LuckyStraw596" data-order="3" data-amount="0">
+          <span class="user-name">LuckyStraw596</span>
+          <span class="earning">$0.00</span>
+        </div>
+        <div class="referral-row" data-name="FriendlyOwl154" data-order="4" data-amount="0">
+          <span class="user-name">FriendlyOwl154</span>
+          <span class="earning">$0.00</span>
+        </div>
+        <div class="referral-row" data-name="SharpHatch867" data-order="5" data-amount="0">
+          <span class="user-name">SharpHatch867</span>
+          <span class="earning">$0.00</span>
+        </div>
+      </div>
+      <p class="empty-state" id="emptyState" hidden>No users found</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-logo" aria-label="Rainbet">Rainbet</div>
+      <p class="footer-desc">Rainbet is owned and operated by Rain Group Ltd, Hamchako, Mutsamudu, Anjouan, Union of Comoros. Please gamble responsibly and only if you are 18 years or older.</p>
+
+      <div class="footer-emails">
+        <a href="mailto:support@rainbet.com">support@rainbet.com</a>
+        <a href="mailto:marketing@rainbet.com">marketing@rainbet.com</a>
+      </div>
+
+      <div class="payments" aria-label="Accepted payment methods">
+        <span class="coin interac" role="img" aria-label="Interac" title="Interac">interac</span>
+        <span class="coin btc" role="img" aria-label="Bitcoin" title="Bitcoin">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <g fill="#fff">
+              <path d="M8.2 5.1h5.1c2.2 0 3.7.9 3.7 2.8 0 1.4-.7 2.2-1.9 2.6 1.5.4 2.4 1.4 2.4 3 0 2.2-1.7 3.3-4.2 3.3H8.2V5.1zm2.3 1.9v2.7h2.3c1.1 0 1.8-.4 1.8-1.4s-.7-1.3-1.8-1.3h-2.3zm0 4.3v3h2.6c1.2 0 2-.5 2-1.5s-.8-1.5-2-1.5h-2.6z"/>
+              <rect x="10.1" y="3.2" width="1.4" height="2.2" rx=".5"/>
+              <rect x="13.2" y="3.2" width="1.4" height="2.2" rx=".5"/>
+              <rect x="10.1" y="16.4" width="1.4" height="2.2" rx=".5"/>
+              <rect x="13.2" y="16.4" width="1.4" height="2.2" rx=".5"/>
+            </g>
+          </svg>
+        </span>
+        <span class="coin eth" role="img" aria-label="Ethereum" title="Ethereum">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#fff" opacity=".96" d="M12 2.3 6 12.1l6 3.5 6-3.5-6-9.8z"/>
+            <path fill="#fff" opacity=".68" d="m12 16.8-5.9-3.5 5.9 8.4 5.9-8.4-5.9 3.5z"/>
+          </svg>
+        </span>
+        <span class="coin trx" role="img" aria-label="Tron" title="Tron">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-linejoin="round">
+            <path d="M4.2 4.9 19.9 7.7 9.1 19.1 4.2 4.9z" stroke-width="1.7"/>
+            <path d="M4.2 4.9 19.9 7.7 12.9 11.3 9.1 19.1M8.8 10.1l11.1-2.4M12.9 11.3l-3.8 7.8" stroke-width="1.15" opacity=".9"/>
+          </svg>
+        </span>
+        <span class="coin ltc" role="img" aria-label="Litecoin" title="Litecoin">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <text x="12" y="18.2" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#fff">Ł</text>
+          </svg>
+        </span>
+        <span class="coin sol" role="img" aria-label="Solana" title="Solana">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <defs>
+              <linearGradient id="solGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#9945ff"/>
+                <stop offset="1" stop-color="#14f195"/>
+              </linearGradient>
+            </defs>
+            <g fill="url(#solGrad)">
+              <path d="M7.2 5.4c.2-.2.5-.4.9-.4h10.7c.5 0 .8.6.4 1l-2 2c-.2.2-.5.3-.8.3H5.7c-.5 0-.8-.6-.4-1l1.9-1.9z"/>
+              <path d="M16.8 10.5c-.2-.2-.5-.3-.8-.3H5.3c-.5 0-.8.6-.4 1l2 2c.2.2.5.3.8.3h10.7c.5 0 .8-.6.4-1l-2-2z"/>
+              <path d="M7.2 17.4c.2-.2.5-.3.9-.3h10.7c.5 0 .8.6.4 1l-2 2c-.2.2-.5.3-.8.3H5.7c-.5 0-.8-.6-.4-1l1.9-2z"/>
+            </g>
+          </svg>
+        </span>
+        <span class="coin usdc" role="img" aria-label="USD Coin" title="USD Coin">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6.4 7.5a7.5 7.5 0 0 0 0 9M17.6 7.5a7.5 7.5 0 0 1 0 9" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>
+            <text x="12" y="16.6" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="800" fill="#fff">$</text>
+          </svg>
+        </span>
+        <span class="more-crypto">&amp; more...</span>
+      </div>
+
+      <div class="trust-badges">
+        <span class="trust-badge badge-18"><span class="age" aria-hidden="true">18+</span>Responsible Gambling</span>
+        <span class="trust-badge badge-shield">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3 5 5.8v5.5c0 4.4 2.9 7.8 7 9.7 4.1-1.9 7-5.3 7-9.7V5.8L12 3Z"/>
+            <path d="m9 12 2.1 2.1L15.3 10"/>
+          </svg>
+          Provably Fair
+        </span>
+        <span class="trust-badge badge-licensed">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="m8.2 12.2 2.5 2.5 5.2-5.3"/>
+          </svg>
+          Licensed
+        </span>
+        <span class="trust-badge gamecheck">
+          <span class="gc-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+          </span>
+          GAMECHECK
+        </span>
+      </div>
+
+      <p class="copyright">Copyright © 2026 Rainbet. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <!-- Support chat bubble + popover -->
+  <div class="chat-panel" id="chatPanel" aria-hidden="true">
+    <div class="chat-head">
+      <span class="chat-avatar" aria-hidden="true">R</span>
+      <div>
+        <strong>Rainbet Support</strong>
+        <span>Typically replies in a few minutes</span>
+      </div>
+    </div>
+    <p>Hi there! How can we help you today?</p>
+    <button class="chat-start" type="button" data-toast="Support chat isn't connected in this preview.">Start a chat</button>
+  </div>
+  <button class="chat-bubble" id="chatBubble" type="button" aria-label="Open support chat" aria-expanded="false" aria-controls="chatPanel">
+    <svg class="icon-chat" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 3.5c-4.9 0-8.8 3.4-8.8 7.7 0 2.2.9 4.1 2.4 5.5-.2 1.2-.8 2.2-1.6 3-.3.3 0 .8.4.7 1.7-.1 3.2-.7 4.3-1.5.9.3 2 .5 3.3.5 4.9 0 8.8-3.4 8.8-7.7S16.9 3.5 12 3.5Z"/>
+      <circle cx="8.2" cy="11.3" r="1.1" fill="#0b63e8"/>
+      <circle cx="12" cy="11.3" r="1.1" fill="#0b63e8"/>
+      <circle cx="15.8" cy="11.3" r="1.1" fill="#0b63e8"/>
+    </svg>
+    <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+</div>
+
+<!-- Safari bubble bar -->
+<nav class="safari-bar" aria-label="Safari browser bar">
+  <div class="safari-controls">
+    <button class="safari-icon-btn safari-back" type="button" aria-label="Back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5 7 12l7.5 7.5"/></svg>
+    </button>
+
+    <div class="safari-pill">
+      <button class="safari-pill-btn" type="button" aria-label="Page menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <span class="safari-address" aria-label="Address: rainbet.com">rainbet.com</span>
+      <button class="safari-pill-btn" type="button" aria-label="Reload page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="23 4 23 10 17 10"/>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+        </svg>
+      </button>
+    </div>
+
+    <button class="safari-icon-btn safari-tabs" type="button" aria-label="Open tabs">
+      <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect x="4.5" y="4" width="15.5" height="15.5" rx="3.6" stroke="currentColor" stroke-width="2" opacity=".85"/>
+        <rect x="9" y="9.5" width="14.5" height="14.5" rx="3.3" fill="currentColor"/>
+      </svg>
+    </button>
+  </div>
+  <div class="home-indicator" aria-hidden="true"></div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(message) {
+    if (!toastEl || !message) return;
+    toastEl.textContent = message;
+    toastEl.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toastEl.classList.remove('show');
+    }, 2200);
+  }
+
+  /* Copy helper: async Clipboard API with a legacy fallback for local files */
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () {
+        return true;
+      }).catch(function () {
+        return legacyCopy(text);
+      });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  /* Set Code + Copy buttons */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (btn) {
+    var defaultLabel = btn.dataset.defaultLabel || btn.textContent;
+    btn.dataset.defaultLabel = defaultLabel;
+    var resetTimer = null;
+    btn.addEventListener('click', function () {
+      var value = btn.dataset.copy;
+      copyText(value).then(function (ok) {
+        if (!ok) {
+          showToast('Could not copy automatically — please select and copy it manually.');
+          return;
+        }
+        btn.textContent = btn.dataset.doneLabel || 'Copied!';
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(function () {
+          btn.textContent = btn.dataset.defaultLabel;
+        }, 1500);
+        if (btn.dataset.success) {
+          showToast(btn.dataset.success);
+        } else {
+          showToast(value.indexOf('http') === 0 ? 'Referral link copied' : 'Referral code copied');
+        }
+      });
+    });
+  });
+
+  /* Claim */
+  var claimBtn = document.getElementById('claimBtn');
+  if (claimBtn) {
+    claimBtn.addEventListener('click', function () {
+      showToast('Claim request for $34.19 submitted.');
+    });
+  }
+
+  /* Generic toast triggers */
+  document.addEventListener('click', function (e) {
+    var trigger = e.target.closest ? e.target.closest('[data-toast]') : null;
+    if (trigger) showToast(trigger.dataset.toast);
+  });
+
+  /* Referral search + sort */
+  var searchInput = document.getElementById('searchUsers');
+  var sortSelect = document.getElementById('sortSelect');
+  var sortValue = document.getElementById('sortValue');
+  var referralList = document.getElementById('referralList');
+  var emptyState = document.getElementById('emptyState');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#referralList .referral-row'));
+
+  function applyFilter() {
+    if (!searchInput) return;
+    var query = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    rows.forEach(function (row) {
+      var matches = !query || row.dataset.name.toLowerCase().indexOf(query) !== -1;
+      row.hidden = !matches;
+      if (matches) visible += 1;
+    });
+    if (emptyState) emptyState.hidden = visible !== 0;
+  }
+
+  if (searchInput) searchInput.addEventListener('input', applyFilter);
+
+  if (sortSelect && referralList && sortValue) {
+    var sorters = {
+      date: function (a, b) {
+        return Number(a.dataset.order) - Number(b.dataset.order);
+      },
+      earnings: function (a, b) {
+        return Number(b.dataset.amount) - Number(a.dataset.amount) || Number(a.dataset.order) - Number(b.dataset.order);
+      },
+      name: function (a, b) {
+        return a.dataset.name.toLowerCase().localeCompare(b.dataset.name.toLowerCase());
+      }
+    };
+    sortSelect.addEventListener('change', function () {
+      var mode = sortSelect.value;
+      sortValue.textContent = sortSelect.options[sortSelect.selectedIndex].text;
+      rows.slice().sort(sorters[mode] || sorters.date).forEach(function (row) {
+        referralList.appendChild(row);
+      });
+    });
+  }
+
+  /* Floating support chat */
+  var chatBubble = document.getElementById('chatBubble');
+  var chatPanel = document.getElementById('chatPanel');
+  function setChat(open) {
+    if (!chatBubble || !chatPanel) return;
+    chatBubble.classList.toggle('is-open', open);
+    chatPanel.classList.toggle('is-open', open);
+    chatBubble.setAttribute('aria-expanded', String(open));
+    chatBubble.setAttribute('aria-label', open ? 'Close support chat' : 'Open support chat');
+    chatPanel.setAttribute('aria-hidden', String(!open));
+  }
+  if (chatBubble && chatPanel) {
+    chatBubble.addEventListener('click', function () {
+      setChat(!chatBubble.classList.contains('is-open'));
+    });
+    document.addEventListener('click', function (e) {
+      if (!chatBubble.classList.contains('is-open')) return;
+      if (chatBubble.contains(e.target) || chatPanel.contains(e.target)) return;
+      setChat(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setChat(false);
+    });
+  }
+})();
+</script>
+</body>
+</html>
