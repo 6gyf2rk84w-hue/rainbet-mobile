@@ -15,6 +15,9 @@ const CONFIG = {
   totalEarnings: 34.19,
   pendingIncome: 34.19,
   promoCode: "geologyshi",
+  copyrightYear: 2026,
+  address: "rainbet.com",
+  compactSuffix: "— Private",
 
   get refURL() {
     return "https://rainbet.com/?r=" +
@@ -39,9 +42,10 @@ const CONFIG = {
   color-scheme:dark;
   font-size:min(calc(100vw / 442),1.2px);
   --top:env(safe-area-inset-top,0px);
-  --bottom:env(safe-area-inset-bottom,0px);
+  --safe:env(safe-area-inset-bottom,0px);
+  --extra:max(0px,calc(var(--safe) - 37rem));
   --head:calc(75rem + var(--top));
-  --dock:calc(74rem + var(--bottom));
+  --dock:calc(181rem + var(--extra));
   --bg:#111224;
   --header:#181a2f;
   --panel:#20213d;
@@ -50,18 +54,36 @@ const CONFIG = {
   --mint:#8aff9f;
   --muted:#b1b3cc;
   --edge:inset 0 0 0 1rem #ffffff09;
+  --motion:360ms cubic-bezier(.22,.8,.25,1);
   background:var(--bg);
-  scroll-padding-top:calc(var(--head) + 12rem);
-  scroll-padding-bottom:calc(var(--dock) + 15rem);
 }
 
 *{
   box-sizing:border-box;
   -webkit-tap-highlight-color:transparent;
+  scrollbar-width:none!important;
+  -ms-overflow-style:none!important;
+}
+
+*::-webkit-scrollbar,
+*::-webkit-scrollbar-track,
+*::-webkit-scrollbar-thumb,
+*::-webkit-scrollbar-corner{
+  display:none!important;
+  width:0!important;
+  height:0!important;
+  background:transparent!important;
+}
+
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  overscroll-behavior:none;
 }
 
 body{
-  margin:0;
   background:var(--bg);
   color:#f8f8ff;
   font:500 15rem/1.4 Montserrat,"Avenir Next",
@@ -69,6 +91,25 @@ body{
   -webkit-font-smoothing:antialiased;
   -webkit-text-size-adjust:100%;
   text-size-adjust:100%;
+}
+
+.page{
+  position:fixed;
+  inset:0 -24px 0 0;
+  padding-right:24px;
+  overflow-x:hidden;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:none;
+  scroll-padding-top:calc(var(--head) + 12rem);
+  scroll-padding-bottom:calc(var(--dock) + 15rem);
+  touch-action:pan-y pinch-zoom;
+}
+
+.page::after{
+  content:"";
+  display:block;
+  height:calc(var(--dock) + 38rem);
 }
 
 button,input,select,summary{
@@ -132,26 +173,28 @@ svg{
   margin-inline:auto;
 }
 
+/* Header */
+
 .header{
   position:fixed;
   z-index:20;
   inset:0 0 auto;
   padding-top:var(--top);
   background:var(--header);
-  border-bottom:1rem solid #ffffff08;
+  box-shadow:0 1rem #ffffff08;
 }
 
 .header .wrap{
   position:relative;
   display:flex;
   align-items:center;
-  height:74rem;
+  height:75rem;
   padding:0 17rem;
 }
 
 .brand{
   width:124rem;
-  height:42rem;
+  height:44rem;
   color:white;
 }
 
@@ -230,6 +273,8 @@ svg{
 .header.long .wallet{width:48rem}
 
 main{padding-top:var(--head)}
+
+/* Affiliate program */
 
 .hero{
   position:relative;
@@ -335,6 +380,8 @@ h1 svg{
   font-size:13.5rem;
 }
 
+/* Statistics */
+
 .stats{
   background:var(--panel);
   padding:21rem 22rem 22rem;
@@ -385,6 +432,8 @@ output{
   overflow:hidden;
   text-overflow:ellipsis;
 }
+
+/* Referrals */
 
 .refs{
   margin:30rem 17.5rem 53rem;
@@ -493,6 +542,8 @@ select{
   color:var(--muted);
 }
 
+/* Footer */
+
 footer{
   border-top:1rem solid #ffffff0b;
   padding:50rem 40rem 53rem;
@@ -569,6 +620,7 @@ summary svg{
   font-size:21rem;
   stroke-width:2.5;
   margin-right:-4rem;
+  transition:transform 220ms ease;
 }
 
 details[open] summary svg{
@@ -610,6 +662,7 @@ details a{
 }
 
 .interac{
+  position:relative;
   background:#fbb922;
   color:#171717;
   border-radius:5rem;
@@ -620,6 +673,18 @@ details a{
 }
 
 .interac span{transform:rotate(-12deg)}
+
+.interac::after{
+  content:"";
+  position:absolute;
+  bottom:3rem;
+  left:5rem;
+  width:6rem;
+  height:18rem;
+  background:#171717;
+  border-radius:2rem;
+  transform:rotate(-15deg);
+}
 
 .btc{background:#e98b26}
 .btc span{transform:rotate(14deg)}
@@ -724,6 +789,11 @@ details a{
   margin-right:8rem;
 }
 
+.gamecheck strong{
+  font-weight:900;
+  letter-spacing:1rem;
+}
+
 .copyright{
   font-size:15rem;
   line-height:21.5rem;
@@ -733,28 +803,36 @@ details a{
   border-top:1rem solid #ffffff10;
 }
 
-body::after{
-  display:block;
-  content:"";
-  height:calc(var(--dock) + 38rem);
-}
+/* Pinned navigation */
 
 .dock{
   position:fixed;
   z-index:15;
   inset:auto 0 0;
-  background:#14172a;
-  padding-bottom:var(--bottom);
-  box-shadow:0 -1rem #ffffff08;
+  height:var(--dock);
+  background:#16172b;
+  transform:translate3d(0,0,0);
+  transition:transform var(--motion);
+  will-change:transform;
+  isolation:isolate;
 }
 
-.dock .wrap{position:relative}
+.dock.compact{
+  transform:translate3d(0,44rem,0);
+}
+
+.dock>.wrap{
+  position:relative;
+  height:100%;
+}
 
 .nav{
   display:grid;
   grid-template-columns:repeat(6,1fr);
   height:74rem;
   align-items:center;
+  background:#14172a;
+  box-shadow:0 -1rem #ffffff08;
 }
 
 .nav button{
@@ -786,6 +864,7 @@ body::after{
 
 .chat{
   position:absolute;
+  z-index:3;
   right:30.5rem;
   top:-59rem;
   width:49rem;
@@ -796,6 +875,204 @@ body::after{
   font-size:26rem;
   box-shadow:0 3rem 12rem #0002;
 }
+
+/* Safari address bar */
+
+.browser{
+  position:absolute;
+  left:0;
+  right:0;
+  top:90.5rem;
+  height:53rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fafbff;
+  font-family:-apple-system,BlinkMacSystemFont,
+    "Segoe UI",Arial,sans-serif;
+  transform:translate3d(0,0,0);
+  transition:transform var(--motion);
+  will-change:transform;
+}
+
+.glass{
+  background:
+    linear-gradient(
+      180deg,
+      rgba(54,59,87,.84),
+      rgba(40,44,69,.87) 55%,
+      rgba(44,48,74,.9)
+    );
+  border:1rem solid #ffffff0c;
+  box-shadow:
+    inset 0 1rem 1rem #ffffff17,
+    inset 0 -1rem 1rem #ffffff08,
+    0 2rem 7rem #06071924;
+  -webkit-backdrop-filter:blur(24rem) saturate(145%);
+  backdrop-filter:blur(24rem) saturate(145%);
+}
+
+.browser .circle{
+  position:absolute;
+  width:53rem;
+  height:53rem;
+  border-radius:50%;
+  opacity:1;
+  transform:translate3d(0,0,0) scale(1);
+  transition:
+    transform var(--motion),
+    opacity 180ms ease 55ms;
+  will-change:transform,opacity;
+}
+
+.back{left:37rem}
+.tabs{right:37rem}
+
+.back svg{
+  width:27rem;
+  height:27rem;
+  stroke-width:2.9;
+  margin-left:-2rem;
+}
+
+.tabs svg{
+  width:29rem;
+  height:29rem;
+  stroke-width:2.25;
+}
+
+.address{
+  position:relative;
+  width:244rem;
+  height:53rem;
+  border-radius:35rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  transition:
+    width var(--motion),
+    height var(--motion),
+    border-radius var(--motion);
+  will-change:width,height;
+}
+
+.address .tool{
+  position:absolute;
+  z-index:2;
+  top:50%;
+  width:47rem;
+  height:48rem;
+  transform:translate3d(0,-50%,0) scale(1);
+  opacity:1;
+  transition:
+    transform var(--motion),
+    opacity 160ms ease 75ms;
+}
+
+.address .lines{left:4rem}
+.address .reload{right:2rem}
+
+.lines svg{
+  width:23rem;
+  height:23rem;
+  stroke-width:2.3;
+}
+
+.reload svg{
+  width:24rem;
+  height:24rem;
+  stroke-width:2.2;
+}
+
+.address-text{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  white-space:nowrap;
+  font-size:19rem;
+  line-height:1;
+  letter-spacing:-.3rem;
+  font-weight:600;
+  transform:translateZ(0) scale(1);
+  transform-origin:center;
+  transition:transform var(--motion);
+  will-change:transform;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+.suffix{
+  max-width:0;
+  opacity:0;
+  overflow:hidden;
+  white-space:nowrap;
+  color:#9396aa;
+  font-weight:500;
+  transition:
+    max-width var(--motion),
+    opacity 130ms ease;
+}
+
+.dock.compact .browser{
+  transform:translate3d(0,-13rem,0);
+}
+
+.dock.compact .address{
+  width:186rem;
+  height:36rem;
+  border-radius:24rem;
+}
+
+.dock.compact .address-text{
+  transform:translateZ(0) scale(.735);
+}
+
+.dock.compact .suffix{
+  max-width:100rem;
+  opacity:.68;
+  transition:
+    max-width var(--motion),
+    opacity 190ms ease 100ms;
+}
+
+.dock.compact .browser .circle,
+.dock.compact .address .tool{
+  pointer-events:none;
+  opacity:0;
+  transition:
+    transform var(--motion),
+    opacity 130ms ease;
+}
+
+.dock.compact .back{
+  transform:translate3d(60rem,0,0) scale(.55);
+}
+
+.dock.compact .tabs{
+  transform:translate3d(-60rem,0,0) scale(.55);
+}
+
+.dock.compact .lines{
+  transform:translate3d(15rem,-50%,0) scale(.65);
+}
+
+.dock.compact .reload{
+  transform:translate3d(-15rem,-50%,0) scale(.65);
+}
+
+.address:active,.browser .circle:active{
+  filter:brightness(1.15);
+}
+
+@media(prefers-reduced-motion:reduce){
+  .dock,.browser,.address,.address-text,
+  .suffix,.tool,.circle{
+    transition:none!important;
+  }
+}
+
+/* Panels */
 
 dialog{
   width:min(370rem,92vw);
@@ -845,7 +1122,7 @@ dialog a{
 @media(orientation:landscape) and (max-height:550px){
   :root{
     --top:0px;
-    --bottom:0px;
+    --extra:0px;
   }
 }
 </style>
@@ -1023,6 +1300,25 @@ dialog a{
   stroke="#1b2034" stroke-width="3.2"/>
 </symbol>
 
+<symbol id="browser-back" viewBox="0 0 24 24">
+ <path d="M15 4 7 12l8 8"/>
+</symbol>
+
+<symbol id="browser-menu" viewBox="0 0 24 24">
+ <path d="M3 6h18M3 12h18M3 18h12"/>
+</symbol>
+
+<symbol id="browser-reload" viewBox="0 0 24 24">
+ <path d="M15.8 2.8 19 6l-3.2 3.2
+ M18.4 6.1A8 8 0 1 0 20 14"/>
+</symbol>
+
+<symbol id="browser-tabs" viewBox="0 0 28 28">
+ <rect x="3" y="3" width="17" height="17" rx="3"/>
+ <rect x="9" y="9" width="16" height="16" rx="3"
+  fill="#2b304b"/>
+</symbol>
+
 </defs>
 </svg>
 
@@ -1057,6 +1353,8 @@ dialog a{
   </div>
  </div>
 </header>
+
+<div class="page" id="page">
 
 <main class="wrap" id="program">
  <section class="hero">
@@ -1337,12 +1635,14 @@ dialog a{
  </div>
 
  <p class="copyright">
-  Copyright © 2026 Rainbet.com. All Rights<br>
+  Copyright © <span id="year"></span> Rainbet.com. All Rights<br>
   Reserved.
  </p>
 </footer>
 
-<div class="dock">
+</div>
+
+<div class="dock" id="dock">
  <div class="wrap">
   <button class="chat" data-panel="Chat"
    aria-label="Support">
@@ -1379,6 +1679,41 @@ dialog a{
     <svg><use href="#account"/></svg>
    </button>
   </nav>
+
+  <div class="browser" aria-label="Browser controls">
+
+   <button class="circle glass back tool"
+    id="back" aria-label="Back">
+    <svg><use href="#browser-back"/></svg>
+   </button>
+
+   <div class="address glass" id="address"
+    aria-expanded="true">
+
+    <button class="lines tool" id="pageMenu"
+     aria-label="Page menu">
+     <svg><use href="#browser-menu"/></svg>
+    </button>
+
+    <button class="address-text" id="addressText"
+     aria-label="Expand address bar">
+     <span id="domain"></span>
+     <span class="suffix" id="suffix"></span>
+    </button>
+
+    <button class="reload tool" id="reload"
+     aria-label="Refresh">
+     <svg><use href="#browser-reload"/></svg>
+    </button>
+
+   </div>
+
+   <button class="circle glass tabs tool"
+    id="tabs" aria-label="Tabs">
+    <svg><use href="#browser-tabs"/></svg>
+   </button>
+
+  </div>
  </div>
 </div>
 
@@ -1393,6 +1728,9 @@ dialog a{
 
 const $=id=>document.getElementById(id);
 const C=CONFIG;
+const page=$("page");
+const dock=$("dock");
+const address=$("address");
 
 const fmt=n=>Number(n).toLocaleString("en-US",{
   minimumFractionDigits:2,
@@ -1400,6 +1738,141 @@ const fmt=n=>Number(n).toLocaleString("en-US",{
 });
 
 const cash=n=>"$"+fmt(n);
+
+/* Safari scrolling behavior */
+
+let compact=false;
+let last=0;
+let travel=0;
+let pending=false;
+
+function setCompact(next){
+  travel=0;
+
+  if(next===compact)return;
+
+  compact=next;
+
+  dock.classList.toggle("compact",next);
+  address.setAttribute("aria-expanded",String(!next));
+
+  dock.querySelectorAll(".tool").forEach(el=>{
+    el.inert=next;
+    el.tabIndex=next?-1:0;
+  });
+}
+
+function track(){
+  pending=false;
+
+  const max=Math.max(
+    0,page.scrollHeight-page.clientHeight
+  );
+
+  const y=Math.min(
+    max,Math.max(0,page.scrollTop)
+  );
+
+  const dy=y-last;
+  last=y;
+
+  if(y<=2 || max-y<=1){
+    setCompact(false);
+    return;
+  }
+
+  if(!dy)return;
+
+  if(travel*dy<0)travel=0;
+
+  travel+=dy;
+
+  if(!compact && y>12 && travel>9){
+    setCompact(true);
+  }else if(compact && travel< -5){
+    setCompact(false);
+  }
+}
+
+function requestTrack(){
+  if(pending)return;
+
+  pending=true;
+  requestAnimationFrame(track);
+}
+
+page.addEventListener("scroll",requestTrack,{
+  passive:true
+});
+
+window.addEventListener("resize",requestTrack,{
+  passive:true
+});
+
+address.addEventListener("click",e=>{
+  if(compact){
+    e.preventDefault();
+    setCompact(false);
+  }
+});
+
+$("addressText").onclick=()=>{
+  setCompact(false);
+};
+
+$("back").onclick=()=>{
+  setCompact(false);
+
+  page.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
+};
+
+$("reload").onclick=()=>{
+  location.reload();
+};
+
+$("pageMenu").onclick=()=>openPanel("Menu");
+$("tabs").onclick=()=>openPanel("Tabs");
+
+$("domain").textContent=C.address;
+$("suffix").textContent="\u00a0"+C.compactSuffix;
+$("year").textContent=C.copyrightYear;
+
+/* Navigation */
+
+function goTo(id){
+  const target=$(id);
+
+  if(!target)return;
+
+  if(id==="program"){
+    page.scrollTo({top:0,behavior:"smooth"});
+    return;
+  }
+
+  target.scrollIntoView({
+    block:"start",
+    behavior:"smooth"
+  });
+}
+
+document.addEventListener("click",e=>{
+  const anchor=e.target.closest('a[href^="#"]');
+
+  if(!anchor)return;
+
+  e.preventDefault();
+
+  const id=anchor.getAttribute("href").slice(1);
+
+  if($("panel").open)$("panel").close();
+
+  goTo(id);
+});
+
+/* Referrals */
 
 function rows(){
   const key=$("sort").value;
@@ -1435,6 +1908,8 @@ function rows(){
   }
 
   $("empty").hidden=!!list.length;
+
+  requestTrack();
 }
 
 function render(){
@@ -1470,10 +1945,13 @@ $("promo").onsubmit=e=>{
   e.preventDefault();
 
   const next=$("code").value.trim();
+
   if(!next)return;
 
   C.promoCode=next;
+
   $("code").blur();
+
   render();
 };
 
@@ -1511,6 +1989,7 @@ $("claim").onclick=()=>{
   )/100;
 
   C.pendingIncome=0;
+
   render();
 };
 
@@ -1526,6 +2005,8 @@ $("find").onclick=()=>{
     preventScroll:true
   });
 };
+
+/* Panels */
 
 function openPanel(title){
   $("title").textContent=title;
@@ -1554,6 +2035,10 @@ function openPanel(title){
       add("Contact","#footer");
       break;
 
+    case "Tabs":
+      add("Affiliate Program · "+C.address,"#program");
+      break;
+
     case "Notifications":
       add("No new notifications");
       break;
@@ -1563,6 +2048,7 @@ function openPanel(title){
         "support@rainbet.com",
         "mailto:support@rainbet.com"
       );
+
       add(
         "marketing@rainbet.com",
         "mailto:marketing@rainbet.com"
@@ -1617,6 +2103,8 @@ $("panel").onclick=e=>{
   }
 };
 
+/* Payment icon */
+
 function drawCardano(){
   const icon=$("cardano");
 
@@ -1652,6 +2140,7 @@ function drawCardano(){
 
 drawCardano();
 render();
+track();
 </script>
 
 </body>
