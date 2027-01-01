@@ -46,9 +46,9 @@ const CONFIG = {
   --extra:max(0px,calc(var(--safe) - 37rem));
   --head:calc(75rem + var(--top));
 
-  --bubble:min(54px,15vw);
+  --bubble:53rem;
   --bar-top:90.5rem;
-  --bar-bottom:max(34px,37.5rem,var(--safe));
+  --bar-bottom:max(37.25rem,var(--safe));
   --dock:calc(var(--bar-top) + var(--bubble) + var(--bar-bottom));
   --collapse:calc(var(--dock) - 137rem - var(--extra));
 
@@ -233,8 +233,7 @@ svg{
   border-radius:6rem;
   font-size:22rem;
   color:white;
-  box-shadow:inset 0 -6rem #edfff0,
-    0 2rem 6rem #0003;
+  box-shadow:inset 0 -6rem #edfff0,0 2rem 6rem #0003;
 }
 
 .actions{
@@ -270,12 +269,7 @@ svg{
 
 .header.long .brand{width:102rem}
 .header.long .cash{left:124rem}
-
-.header.long .balance{
-  width:142rem;
-  font-size:13rem;
-}
-
+.header.long .balance{width:142rem;font-size:13rem}
 .header.long .wallet{width:48rem}
 
 main{padding-top:var(--head)}
@@ -333,8 +327,7 @@ h1 svg{
   margin:21rem 0 35rem;
 }
 
-.field,.value,.search,.select,
-.row:nth-child(odd){
+.field,.value,.search,.select,.row:nth-child(odd){
   display:flex;
   align-items:center;
   min-height:53rem;
@@ -371,18 +364,12 @@ h1 svg{
   font-size:14.5rem;
   flex:none;
   white-space:nowrap;
-  box-shadow:inset 0 1rem #ffffff19,
-    0 1rem 4rem #0001;
+  box-shadow:inset 0 1rem #ffffff19,0 1rem 4rem #0001;
 }
 
 #save{width:111rem}
 #copy{width:83rem}
-
-#claim{
-  margin-left:auto;
-  width:76rem;
-  font-size:13.5rem;
-}
+#claim{margin-left:auto;width:76rem;font-size:13.5rem}
 
 .stats{
   background:var(--panel);
@@ -400,9 +387,7 @@ h1 svg{
   line-height:20rem;
 }
 
-.stat:nth-child(n+3){
-  grid-column:1/-1;
-}
+.stat:nth-child(n+3){grid-column:1/-1}
 
 .value{
   margin-top:7rem;
@@ -461,17 +446,9 @@ h2{
   color:#585e7d;
 }
 
-.search svg{
-  font-size:20rem;
-  stroke-width:2.6;
-}
-
+.search svg{font-size:20rem;stroke-width:2.6}
 .search input{color:white}
-
-.search input::placeholder{
-  color:#8d92b1;
-  opacity:1;
-}
+.search input::placeholder{color:#8d92b1;opacity:1}
 
 .sort{
   display:flex;
@@ -528,12 +505,7 @@ select{
 
 .row:nth-child(odd){background:#282d49}
 .row+.row{margin-top:3rem}
-
-.row>span{
-  min-width:0;
-  overflow-wrap:anywhere;
-}
-
+.row>span{min-width:0;overflow-wrap:anywhere}
 .row output{color:var(--mint)}
 
 #empty{
@@ -596,7 +568,8 @@ footer .brand{
 details{
   border-radius:5rem;
   background:#1e2134;
-  box-shadow:inset 0 1rem #ffffff16,
+  box-shadow:
+    inset 0 1rem #ffffff16,
     inset 0 0 0 1rem #ffffff05;
 }
 
@@ -621,9 +594,7 @@ summary svg{
   transition:transform 220ms ease;
 }
 
-details[open] summary svg{
-  transform:rotate(180deg);
-}
+details[open] summary svg{transform:rotate(180deg)}
 
 details a{
   display:block;
@@ -693,7 +664,7 @@ details a{
 .ton{background:#1298df}
 .link{background:#3b49c8}
 .xrp{background:#000}
-.ada{background:#345abcd}
+.ada{background:#345abc}
 .bnb{background:#ecb52a}
 
 .more{
@@ -715,11 +686,7 @@ details a{
 }
 
 .badge+.badge{margin-top:17rem}
-
-.badge>svg{
-  width:36rem;
-  height:36rem;
-}
+.badge>svg{width:36rem;height:36rem}
 
 .license{
   position:relative;
@@ -759,10 +726,7 @@ details a{
   height:10rem;
 }
 
-.license small{
-  color:white;
-  font-size:5rem;
-}
+.license small{color:white;font-size:5rem}
 
 .gamecheck{
   display:flex;
@@ -800,8 +764,6 @@ details a{
   padding-top:35rem;
   border-top:1rem solid #ffffff10;
 }
-
-/* Pinned navigation */
 
 .dock{
   position:fixed;
@@ -878,12 +840,13 @@ details a{
 
 .browser{
   position:absolute;
-  left:0;
-  right:0;
-  top:var(--bar-top);
+  inset:var(--bar-top) 0 auto;
   height:var(--bubble);
+  --address-width:243.5rem;
+  --gap:9rem;
   --side-offset:calc(
-    50% - 122rem - min(9px,2.3vw) - var(--bubble)
+    50% - var(--address-width) / 2 -
+    var(--gap) - var(--bubble)
   );
   display:flex;
   align-items:center;
@@ -896,80 +859,50 @@ details a{
   will-change:transform;
 }
 
-/* Independent glass and color layers */
+/* Glass edges */
 
 .browser .glass{
   z-index:0;
   color:#fff;
-  background-color:#2b2f49;
-  background-image:none;
-  box-shadow:0 2rem 7rem rgba(6,7,25,.14);
+  background:linear-gradient(
+    180deg,
+    #4b4f69,
+    #41465e 1.3rem,
+    #323650 4rem,
+    #2b2f49 10rem,
+    #2b2f49 calc(100% - 10rem),
+    #343956 calc(100% - 4rem),
+    #41455e calc(100% - 1.6rem),
+    #3e435b
+  );
+  box-shadow:0 1.5rem 4rem rgba(5,7,24,.13);
   -webkit-backdrop-filter:none;
   backdrop-filter:none;
 }
 
-.browser .glass::before,
-.browser .glass::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  border-radius:inherit;
-  pointer-events:none;
-}
+/* Glass interior */
 
 .browser .glass::before{
-  z-index:-2;
-  -webkit-backdrop-filter:blur(18rem);
-  backdrop-filter:blur(18rem);
-}
-
-.browser .glass::after{
-  z-index:-1;
-  background-color:#2b2f49;
-  background-color:rgba(38,44,58,.92);
-  background-image:linear-gradient(
-    180deg,
-    rgba(102,108,184,.16),
-    rgba(73,73,157,.16) 9rem,
-    rgba(73,73,157,.16) calc(100% - 9rem),
-    rgba(102,113,184,.16)
-  );
-  border:1px solid rgba(255,255,255,.035);
-  border-top-color:rgba(232,238,255,.16);
-  border-bottom-color:rgba(232,238,255,.10);
-  box-shadow:
-    inset 0 2rem 3rem -2rem rgba(217,228,255,.10);
-}
-
-@supports ((-webkit-backdrop-filter:blur(1px)) or
-           (backdrop-filter:blur(1px))){
-  .browser .glass{
-    background-color:transparent;
-  }
-}
-
-/* Home indicator */
-
-.dock::after{
   content:"";
   position:absolute;
-  z-index:5;
-  left:50%;
-  bottom:min(7px,7rem);
-  width:min(148px,35vw);
-  height:max(0px,calc(min(5px,5rem) - var(--safe)));
-  border-radius:5px;
-  background:#fff;
+  z-index:-1;
+  inset:1.3rem .55rem 1.65rem;
+  border-radius:inherit;
   pointer-events:none;
-  transform:translateX(-50%);
-  transition:transform var(--motion);
+  background:linear-gradient(
+    180deg,
+    #323651,
+    #2e324f 1.5rem,
+    #2c304d 4rem,
+    #2a2e49 9rem,
+    #2b2f4a 35%,
+    #2b2f4a calc(100% - 8rem),
+    #2c314e calc(100% - 3rem),
+    #303650
+  );
 }
 
-.dock.compact::after{
-  transform:translate(-50%,calc(0px - var(--collapse)));
-}
-
-/* Circular glass buttons */
+/* Side controls */
 
 .browser .circle{
   position:absolute;
@@ -984,31 +917,42 @@ details a{
   will-change:transform,opacity;
 }
 
+.browser .circle::before{
+  background:linear-gradient(
+    180deg,
+    #31354e,
+    #2d3049 5rem,
+    #2b2e47 11rem,
+    #2c2e47 65%,
+    #2c3048 90%,
+    #30354e
+  );
+}
+
 .back{left:var(--side-offset)}
 .tabs{right:var(--side-offset)}
 
 .back svg{
-  width:min(27px,7.5vw);
-  height:min(27px,7.5vw);
-  stroke-width:2.9;
-  margin-left:-2rem;
+  width:24rem;
+  height:24rem;
+  stroke-width:3.3;
   color:#fff;
 }
 
 .tabs svg{
-  width:min(29px,8.06vw);
-  height:min(29px,8.06vw);
-  stroke-width:2.25;
+  width:28rem;
+  height:28rem;
+  stroke-width:2.65;
   color:#fff;
 }
 
-/* Address pill */
+/* Address field */
 
 .address{
   position:relative;
-  width:244rem;
+  width:var(--address-width);
   height:var(--bubble);
-  border-radius:calc(var(--bubble) / 2);
+  border-radius:24.5rem;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -1022,7 +966,7 @@ details a{
   position:absolute;
   z-index:2;
   top:50%;
-  width:min(47px,12vw);
+  width:48rem;
   height:100%;
   color:#fff;
   transform:translate3d(0,-50%,0) scale(1);
@@ -1032,28 +976,26 @@ details a{
     opacity 160ms ease 75ms;
 }
 
-.address .lines{left:4px}
-.address .reload{right:2px}
+.address .lines{left:3.1rem}
+.address .reload{right:.6rem}
 
-.lines svg{
-  width:min(23px,6.39vw);
-  height:min(23px,6.39vw);
-  stroke-width:2.3;
+.address .tool svg{
+  width:24rem;
+  height:24rem;
 }
 
-.reload svg{
-  width:min(24px,6.67vw);
-  height:min(24px,6.67vw);
-  stroke-width:2.2;
-}
+.lines svg{stroke-width:2.5}
+.reload svg{stroke-width:2.25}
 
 .address-text{
   color:#fff;
   display:flex;
   align-items:center;
   justify-content:center;
+  height:100%;
+  width:130rem;
   white-space:nowrap;
-  font-size:min(19px,4.87vw);
+  font-size:18.5rem;
   line-height:1;
   letter-spacing:-.3rem;
   font-weight:600;
@@ -1066,8 +1008,18 @@ details a{
 }
 
 #domain{
+  overflow:hidden;
+  text-overflow:ellipsis;
   color:#fff;
   -webkit-text-fill-color:#fff;
+}
+
+.domain-art{
+  width:110rem;
+  height:20rem;
+  fill:currentColor;
+  fill-rule:evenodd;
+  stroke:none;
 }
 
 .suffix{display:none}
@@ -1084,8 +1036,8 @@ details a{
 
 .dock.compact .address{
   width:186rem;
-  height:36rem;
-  border-radius:18rem;
+  height:35.5rem;
+  border-radius:16.5rem;
 }
 
 .dock.compact .address-text{
@@ -1122,7 +1074,7 @@ details a{
 }
 
 @media(prefers-reduced-motion:reduce){
-  .dock,.dock::after,.browser,.address,.address-text,
+  .dock,.browser,.address,.address-text,
   .tool,.circle{
     transition:none!important;
   }
@@ -1190,7 +1142,7 @@ dialog a{
 
 <symbol id="logo" viewBox="0 0 129 46">
  <g stroke="currentColor" fill="none"
-    stroke-linecap="round" stroke-linejoin="round">
+  stroke-linecap="round" stroke-linejoin="round">
   <path stroke-width="4.5"
    d="M6 7C16 15 24 34 14 36
    C1 40 2 24 12 13
@@ -1355,22 +1307,27 @@ dialog a{
 </symbol>
 
 <symbol id="browser-back" viewBox="0 0 24 24">
- <path d="M15 4 7 12l8 8"/>
+ <path d="M14.6 3.1 5.7 12l8.9 8.9"/>
 </symbol>
 
 <symbol id="browser-menu" viewBox="0 0 24 24">
- <path d="M3 6h18M3 12h18M3 18h12"/>
+ <path d="M3.65 6.3h16.7
+  M3.65 12.1h16.7
+  M3.65 17.9H14.5"/>
 </symbol>
 
 <symbol id="browser-reload" viewBox="0 0 24 24">
- <path d="M15.8 2.8 19 6l-3.2 3.2
- M18.4 6.1A8 8 0 1 0 20 14"/>
+ <path d="M12 2.8 15.6 6.4 12 10
+  M15.1 6.4H12a7.2 7.2 0 1 0 7.2 7.2"/>
 </symbol>
 
 <symbol id="browser-tabs" viewBox="0 0 28 28">
- <rect x="3" y="3" width="17" height="17" rx="3"/>
- <rect x="9" y="9" width="16" height="16" rx="3"
-  fill="#2b2f49"/>
+ <path d="M8.1 19.5H5.6
+  Q2.35 19.5 2.35 16.25V5.7
+  Q2.35 2.4 5.65 2.4H16.1
+  Q19.4 2.4 19.4 5.7V8.2"/>
+ <rect x="8.25" y="8.25"
+  width="17" height="17" rx="3.2"/>
 </symbol>
 
 </defs>
@@ -1378,6 +1335,7 @@ dialog a{
 
 <header class="header" id="head">
  <div class="wrap">
+
   <a href="#program" aria-label="Rainbet">
    <svg class="brand" viewBox="0 0 129 46">
     <use href="#logo"/>
@@ -1389,6 +1347,7 @@ dialog a{
     <span id="balance"></span>
     <svg><use href="#down"/></svg>
    </button>
+
    <button class="wallet" data-panel="Wallet"
     aria-label="Wallet">
     <svg><use href="#wallet"/></svg>
@@ -1400,17 +1359,19 @@ dialog a{
     <svg><use href="#gift"/></svg>
     <span id="count"></span>
    </button>
+
    <button data-panel="Notifications"
     aria-label="Notifications">
     <svg><use href="#bell"/></svg>
    </button>
   </div>
+
  </div>
 </header>
 
 <div class="page" id="page">
-
 <main class="wrap" id="program">
+
  <section class="hero">
   <h1>
    <svg><use href="#chain"/></svg>
@@ -1434,6 +1395,7 @@ dialog a{
  </section>
 
  <section class="stats" id="totals">
+
   <div class="stat">
    Total Referrals
    <div class="value">
@@ -1466,6 +1428,7 @@ dialog a{
     <button class="primary" id="claim">Claim</button>
    </div>
   </div>
+
  </section>
 
  <section class="refs" id="refs">
@@ -1476,7 +1439,8 @@ dialog a{
    <input id="query" type="search"
     placeholder="Search Users"
     aria-label="Search Users"
-    autocomplete="off" autocapitalize="none">
+    autocomplete="off"
+    autocapitalize="none">
   </label>
 
   <label class="sort">
@@ -1502,6 +1466,7 @@ dialog a{
 </main>
 
 <footer class="wrap" id="footer">
+
  <a href="#program" aria-label="Rainbet">
   <svg class="brand" viewBox="0 0 129 46">
    <use href="#logo"/>
@@ -1583,7 +1548,11 @@ dialog a{
  </details>
 
  <div class="payments" id="payments">
-  <span class="coin interac"><span>Interac</span></span>
+
+  <span class="coin interac">
+   <span>Interac</span>
+  </span>
+
   <span class="coin btc"><span>₿</span></span>
 
   <span class="coin eth">
@@ -1685,8 +1654,7 @@ dialog a{
 
  <div class="badge" id="gamecheck">
   <span class="gamecheck">
-   <i>✓</i>
-   <strong>GAME</strong>CHECK
+   <i>✓</i><strong>GAME</strong>CHECK
   </span>
  </div>
 
@@ -1695,11 +1663,11 @@ dialog a{
   Reserved.
  </p>
 </footer>
-
 </div>
 
 <div class="dock" id="dock">
  <div class="wrap">
+
   <button class="chat" data-panel="Chat"
    aria-label="Support">
    <svg><use href="#headset"/></svg>
@@ -1753,7 +1721,114 @@ dialog a{
 
     <button class="address-text" id="addressText"
      aria-label="Expand address bar">
+
      <span id="domain"></span>
+
+     <svg class="domain-art" id="domainArt"
+      viewBox="166 886.25 110 20"
+      aria-hidden="true" hidden>
+
+      <path d="M168.45 903.25V893.1H171v1.76h.08
+       c.36-1.24 1.2-1.95 2.47-1.95
+       .44 0 .83.07 1.11.15v2.52
+       a4.4 4.4 0 0 0-1.27-.19
+       c-1.42 0-2.22.84-2.22 2.35v5.51Z"/>
+
+      <path d="M175.45 900.35
+       c0-1.92 1.42-2.97 3.95-3.12
+       l2.07-.13v-.77
+       c0-.98-.61-1.51-1.75-1.51
+       -.94 0-1.55.41-1.75 1.1h-2.38
+       c.14-1.86 1.78-3.06 4.26-3.06
+       2.72 0 4.33 1.29 4.33 3.51
+       v6.88h-2.6v-1.42h-.06
+       c-.6 1.02-1.71 1.59-2.98 1.59
+       -1.85 0-3.09-1.22-3.09-3.07Z
+       m6.02-1.6-1.71.1
+       c-1.15.07-1.72.51-1.72 1.29
+       0 .76.64 1.26 1.55 1.26
+       1.08 0 1.88-.78 1.88-1.79Z"/>
+
+      <circle cx="187.76" cy="890.15" r="1.46"/>
+
+      <path d="M186.42 893.1h2.72v10.15h-2.72Z
+       m4.82 0h2.62v1.59h.07
+       c.52-1.14 1.58-1.83 3.1-1.83
+       2.14 0 3.32 1.4 3.32 3.8
+       v6.59h-2.73v-6.01
+       c0-1.35-.58-2.07-1.76-2.07
+       -1.17 0-1.91.88-1.91 2.17
+       v5.91h-2.71Z"/>
+
+      <path d="M202.61 889.36h2.71v5.34h.07
+       c.56-1.15 1.69-1.84 3.07-1.84
+       2.5 0 4.02 1.99 4.02 5.28
+       0 3.31-1.52 5.3-4.02 5.3
+       -1.41 0-2.55-.66-3.13-1.83
+       h-.06v1.64h-2.66Z
+       m2.66 8.79
+       c0 1.91.85 3.07 2.21 3.07
+       1.37 0 2.21-1.16 2.21-3.07
+       s-.84-3.05-2.21-3.05
+       c-1.36 0-2.21 1.16-2.21 3.05Z"/>
+
+      <path d="M223.19 900.19
+       c-.35 2-2.02 3.28-4.55 3.28
+       -3.06 0-4.86-1.95-4.86-5.26
+       0-3.29 1.84-5.37 4.78-5.37
+       2.89 0 4.7 1.98 4.7 5.13
+       v.84h-6.8v.16
+       c0 1.5.86 2.46 2.26 2.46
+       1.01 0 1.74-.44 1.99-1.24Z
+       m-6.71-3.08h4.16
+       c-.04-1.34-.84-2.23-2.06-2.23
+       -1.2 0-2 .9-2.1 2.23Z"/>
+
+      <path d="M225.65 890.79h2.7v2.31h2.05
+       v2.1h-2.05v4.86
+       c0 .88.39 1.19 1.26 1.19
+       .3 0 .57-.03.79-.07v2.03
+       c-.38.09-.91.14-1.52.14
+       -2.33 0-3.23-.8-3.23-2.78
+       v-5.37h-1.55v-2.1h1.55Z"/>
+
+      <circle cx="234.1" cy="901.85" r="1.56"/>
+
+      <path d="M246.6 896.75h-2.53
+       c-.2-1.05-.89-1.74-1.99-1.74
+       -1.39 0-2.16 1.12-2.16 3.14
+       s.77 3.14 2.16 3.14
+       c1.07 0 1.8-.61 1.99-1.71h2.53
+       c-.22 2.38-1.92 3.89-4.56 3.89
+       -3.09 0-4.89-1.98-4.89-5.32
+       0-3.31 1.8-5.31 4.89-5.31
+       2.7 0 4.36 1.59 4.56 3.91Z"/>
+
+      <path d="M247.85 898.15
+       c0-3.33 1.86-5.31 4.92-5.31
+       s4.92 1.98 4.92 5.31
+       -1.86 5.32-4.92 5.32
+       -4.92-1.99-4.92-5.32Z
+       m2.74 0
+       c0 2.06.78 3.18 2.18 3.18
+       s2.18-1.12 2.18-3.18
+       -.78-3.17-2.18-3.17
+       -2.18 1.11-2.18 3.17Z"/>
+
+      <path d="M259.38 893.1h2.6v1.65h.06
+       c.45-1.14 1.5-1.89 2.88-1.89
+       1.46 0 2.44.73 2.84 1.95h.07
+       c.5-1.17 1.7-1.95 3.17-1.95
+       2.05 0 3.19 1.33 3.19 3.42
+       v6.97h-2.71v-6.3
+       c0-1.19-.56-1.8-1.6-1.8
+       -1.02 0-1.75.79-1.75 1.91
+       v6.19h-2.67v-6.41
+       c0-1.05-.62-1.69-1.6-1.69
+       -1.04 0-1.77.83-1.77 1.99
+       v6.11h-2.71Z"/>
+     </svg>
+
      <span class="suffix" id="suffix"></span>
     </button>
 
@@ -1774,7 +1849,8 @@ dialog a{
 </div>
 
 <dialog id="panel" aria-labelledby="title">
- <button class="close" id="close" aria-label="Close">×</button>
+ <button class="close" id="close"
+  aria-label="Close">×</button>
  <h2 id="title"></h2>
  <div id="content"></div>
 </dialog>
@@ -1891,6 +1967,17 @@ $("pageMenu").onclick=()=>openPanel("Menu");
 $("tabs").onclick=()=>openPanel("Tabs");
 
 $("domain").textContent=C.address;
+
+const useArtwork=C.address==="rainbet.com";
+
+$("domain").hidden=useArtwork;
+$("domainArt").toggleAttribute("hidden",!useArtwork);
+
+$("addressText").setAttribute(
+  "aria-label",
+  C.address+", expand address bar"
+);
+
 $("suffix").textContent="\u00a0"+C.compactSuffix;
 $("year").textContent=C.copyrightYear;
 
@@ -1900,7 +1987,10 @@ function goTo(id){
   if(!target)return;
 
   if(id==="program"){
-    page.scrollTo({top:0,behavior:"smooth"});
+    page.scrollTo({
+      top:0,
+      behavior:"smooth"
+    });
     return;
   }
 
